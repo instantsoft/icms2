@@ -65,6 +65,10 @@ class systemYakassa extends billingPaymentSystem {
             return $this->error(LANG_BILLING_ERR_ORDER_ID);
         }
 
+        if ($operation['status'] != modelBilling::STATUS_CREATED) {
+            return $this->error(LANG_BILLING_ERR_STATUS);
+        }
+
         $data = [
             'amount' => [
                 'value' => $this->getPaymentOrderSumm($operation['summ']),
@@ -191,7 +195,7 @@ class systemYakassa extends billingPaymentSystem {
         // Двухстадийный платеж не используем
         if ($data['event'] === self::PAYMENT_SUCCEEDED) {
 
-            if (!$model->acceptPayment($operation['id'])) {
+            if (!$model->acceptPayment($operation['id'], $object['id'])) {
                 return $this->log(LANG_BILLING_ERR_TRANS);
             }
 

@@ -29,6 +29,48 @@
         margin: -$input-btn-padding-x-sm;
     }
 }
+.loading-panel {
+    position: relative;
+    font-size: 150%;
+    line-height: 0;
+    &.is-big {
+        font-size: 250%;
+    }
+    > * {
+        transition: none;
+    }
+    &:after {
+        content: '';
+        display: block;
+        padding: 0;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border: 5px solid;
+        border-top-color: transparent;
+        border-left-color: transparent;
+        border-radius: 50%;
+        color: inherit;
+        background-color: transparent;
+        animation: loader-button 0.9s linear infinite;
+        z-index: 1103;
+        width: 1em;
+        height: 1em;
+        margin: -0.5em;
+    }
+    &:before {
+        content: '';
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background-color: rgba($white, 0.8);
+        z-index: 1102;
+        backdrop-filter: blur(2px);
+    }
+}
 .spinner {
     width: 70px;
     height: 40px;

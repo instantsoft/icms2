@@ -11,6 +11,7 @@ function install_package() {
     $core->db->addTableField('images_presets', 'is_system', "TINYINT(1) UNSIGNED NULL DEFAULT NULL AFTER `is_internal`");
     $core->db->addTableField('menu_items', 'hint', "VARCHAR(64) NULL DEFAULT NULL COMMENT 'Краткое описание пункта меню' AFTER `title`");
     $core->db->addTableField('{users}', 'cover', "TEXT NULL DEFAULT NULL");
+    $core->db->addTableField('billing_log', 'system_payment_id', "VARCHAR(255) NULL DEFAULT NULL COMMENT 'ID внешней платёжной транзакции' AFTER `system_id`, ADD UNIQUE KEY `system_payment` (`system_id`, `system_payment_id`)");
 
     if(!$core->db->getRowsCount('images_presets', "`name` = 'original'")){
         $core->db->query("INSERT INTO `{#}images_presets` (`name`, `title`, `width`, `height`, `is_square`, `is_watermark`, `wm_image`, `wm_origin`, `wm_margin`, `is_internal`, `is_system`, `quality`, `gamma_correct`, `crop_position`, `allow_enlarge`, `gif_to_gif`, `convert_format`, `engine`) VALUES ('original', 'Оригинал', 5120, 0, NULL, NULL, NULL, 'top-left', 0, NULL, 1, 95, NULL, 2, NULL, 1, NULL, 'auto');");

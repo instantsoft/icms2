@@ -21,6 +21,10 @@ class systemTest extends billingPaymentSystem {
             return $this->error(LANG_BILLING_ERR_ORDER_ID);
         }
 
+        if ($operation['status'] != modelBilling::STATUS_CREATED) {
+            return $this->error(LANG_BILLING_ERR_STATUS);
+        }
+
         if (!$model->acceptPayment($operation['id'])) {
             return $this->error(LANG_BILLING_ERR_TRANS);
         }

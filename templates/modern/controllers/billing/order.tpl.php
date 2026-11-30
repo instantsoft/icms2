@@ -81,12 +81,14 @@
                         <?php } ?>
                     <?php } ?>
 
-                    <div class="mt-4 d-flex">
-                        <button class="button btn button-submit btn-primary" type="submit">
-                            <span><?php echo LANG_BILLING_ORDER_PAY; ?></span>
-                        </button>
+                    <div class="mt-4 d-flex gap-3">
+                        <?php if ($system->getName() !== 'paypal') { ?>
+                            <button class="button btn button-submit btn-primary" type="submit">
+                                <span><?php echo LANG_BILLING_ORDER_PAY; ?></span>
+                            </button>
+                        <?php } ?>
                         <?php if (!$is_plan_order) { ?>
-                            <a class="btn btn-light ml-3 flex-fill" href="<?php echo $this->href_to('deposit') . "?amount={$amount}"; ?>">
+                            <a class="btn btn-light flex-fill" href="<?php echo $this->href_to('deposit') . "?amount={$amount}"; ?>">
                                 <?php echo LANG_BILLING_ORDER_BACK; ?>
                             </a>
                         <?php } ?>

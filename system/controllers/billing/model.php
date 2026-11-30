@@ -166,15 +166,41 @@ class modelBilling extends cmsModel {
      * Подтверждает успешный платёж от платёжной системы
      *
      * @param int $operation_id ID операции из billing_log
+     * @param string|int|null $system_payment_id ID внешней платёжной транзакции
      * @return bool
      */
-    public function acceptPayment($operation_id) {
+    public function acceptPayment($operation_id, $system_payment_id = null) {
+
+        $success = true;
 
         $this->startTransaction();
 
         $operation = $this->forUpdate()->getOperation($operation_id);
 
-        $success = $this->setOperationStatus($operation_id, self::STATUS_DONE);
+        if (!$operation || $operation['status'] != self::STATUS_CREATED) {
+
+            $this->endTransaction(false);
+            return false;
+        }
+
+        // Проверяем, не использовался ли ID внешней платёжной транзакции ранее
+        if ($system_payment_id !== null && $operation['system_id']) {
+
+            $is_exists = $this->filterEqual('system_payment_id', $system_payment_id)->
+                    filterEqual('system_id', $operation['system_id'])->
+                    getFieldFiltered('billing_log', 'id');
+
+            if ($is_exists) {
+                $this->endTransaction(false);
+                return false;
+            }
+
+            $success = $success && $this->update('billing_log', $operation['id'], [
+                'system_payment_id' => $system_payment_id
+            ]);
+        }
+
+        $success = $success && $this->setOperationStatus($operation['id'], self::STATUS_DONE);
 
         $success = $success && $this->alterUserBalance($operation['user_id'], $operation['amount']);
 

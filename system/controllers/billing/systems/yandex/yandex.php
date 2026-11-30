@@ -69,11 +69,11 @@ class systemYandex extends billingPaymentSystem {
 
         $sig = hash_hmac('sha256', $data_set_str, $this->options['secret_key']);
 
-        if ($sig !== $op_sig) {
+        if (!hash_equals($sig, $op_sig)) {
             return $this->log(LANG_BILLING_ERR_SIG);
         }
 
-        if (!$model->acceptPayment($op_id)) {
+        if (!$model->acceptPayment($op_id, $dataSet['operation_id'] ?? null)) {
             return $this->log(LANG_BILLING_ERR_TRANS);
         }
 

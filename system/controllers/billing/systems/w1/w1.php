@@ -67,7 +67,7 @@ class systemW1 extends billingPaymentSystem {
             return $this->answer('RETRY', 'Incorrect status ' . $params['WMI_ORDER_STATE']);
         }
 
-        if (!$model->acceptPayment($op_id)) {
+        if (!$model->acceptPayment($op_id, $params['WMI_ORDER_ID'] ?? null)) {
             return $this->answer('RETRY', LANG_BILLING_ERR_TRANS);
         }
 

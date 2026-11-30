@@ -6,11 +6,17 @@ $(function(){
     var bid = $container.data('bid');
     var sig = $container.data('bid-sig');
     var amount = $container.data('amount');
+    var approve_url = $container.data('approve-url');
+
+    if (typeof paypal === 'undefined') {
+        return;
+    }
 
     paypal.Buttons({
         createOrder: function(data, actions) {
             return actions.order.create({
                 purchase_units: [{
+                    custom_id: bid,
                     amount: {
                         value: amount
                     }
@@ -26,10 +32,10 @@ $(function(){
                     'action': 'check',
                     'bid': bid,
                     'pid': data.orderID,
-                    'sig': sig,
+                    'sig': sig
                 };
 
-                $.post('/billing/paypal', query, function(result){
+                $.post(approve_url, query, function(result){
                     $container.removeClass('loading-panel');
                     $container.children('div').eq(0).show();
                     if (result.error){

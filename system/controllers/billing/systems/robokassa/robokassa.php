@@ -40,6 +40,10 @@ class systemRobokassa extends billingPaymentSystem {
             return $this->error(LANG_BILLING_ERR_ORDER_ID);
         }
 
+        if ($operation['status'] != modelBilling::STATUS_CREATED) {
+            return $this->error(LANG_BILLING_ERR_STATUS);
+        }
+
         $payload = [
             'InvoiceID'   => $operation['id'],
             'OutSum'      => $this->getPaymentOrderSumm($operation['summ']),

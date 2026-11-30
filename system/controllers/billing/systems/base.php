@@ -82,6 +82,15 @@ class billingPaymentSystem {
     }
 
     /**
+     * Возвращает системное имя платёжной системы
+     * 
+     * @return string
+     */
+    public function getName() {
+        return $this->name;
+    }
+
+    /**
      * Возвращает опции платёжной системы
      *
      * @return array
