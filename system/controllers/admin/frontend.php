@@ -29,6 +29,8 @@ class admin extends cmsFrontend {
 
             if (!$result['allow']) {
 
+                $this->lock_explicit_call = false;
+
                 unset($result['allow']);
 
                 $this->current_params = $result;
@@ -41,7 +43,19 @@ class admin extends cmsFrontend {
     }
 
     protected function validateParamsCount($class, $method_name, $params) {
-        // проверка на кол-во параметров в контроллере admin отключена
+
+        $rf = new ReflectionMethod($class, $method_name);
+
+        $current_params = count($params);
+
+        // Передано меньше обязательных параметров
+        if ($rf->getNumberOfRequiredParameters() > $current_params) {
+            return false;
+        }
+
+        // Максимальное количество переданных параметров тут не ограничиваем
+        // Поскольку можем вызывать вложенные экшены например controllers/admin/actions/settings.php
+
         return true;
     }
 

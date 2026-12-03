@@ -516,19 +516,29 @@ class cmsController {
      * Проверяем максимальное число аргументов экшена
      * Возвращает false если переданных количество параметров не соответствует кол-ву аргументов экшена
      * Для отключения проверки, можно переопределить этот метод (например см. в контроллере admin)
+     *
      * @param string|object $class Имя класса или текущий объект контроллера $this
      * @param string $method_name Имя метода
      * @param array $params Массив параметров
      * @return bool Результат проверки
      */
     protected function validateParamsCount($class, $method_name, $params) {
+
         $rf = new ReflectionMethod($class, $method_name);
-        // кол-во переданных параметров
+
+        // Количество переданных параметров
         $current_params = count($params);
-        // передано больше чем нужно параметров
-        if ($rf->getNumberOfParameters() < $current_params) { return false; }
-        // передано меньше чем нужно параметров
-        if ($rf->getNumberOfRequiredParameters() > $current_params) { return false; }
+
+        // Передано меньше обязательных параметров
+        if ($rf->getNumberOfRequiredParameters() > $current_params) {
+            return false;
+        }
+
+        // Передано больше допустимого количества параметров и нет переменного количества аргументов
+        if (!$rf->isVariadic() && $rf->getNumberOfParameters() < $current_params) {
+            return false;
+        }
+
         return true;
     }
 

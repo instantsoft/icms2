@@ -2,6 +2,8 @@
 
 class actionAdminConfirmLogin extends cmsAction {
 
+    public $lock_explicit_call = true;
+
     public function run($form, $errors, $pagetitle, $title, $hint) {
 
         return $this->cms_template->render('confirm_login', [

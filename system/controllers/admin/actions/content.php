@@ -72,10 +72,9 @@ class actionAdminContent extends cmsAction {
                 'title' => LANG_EDIT
             ],
             [
-                'class'   => 'delete_folder',
-                'level'   => 2,
-                'title'   => LANG_DELETE_CATEGORY,
-                'confirm' => LANG_DELETE_CATEGORY_CONFIRM
+                'class' => 'delete_folder ajax-modal',
+                'level' => 2,
+                'title' => LANG_DELETE_CATEGORY
             ],
             [
                 'class'   => 'tree_folder ajax-modal',

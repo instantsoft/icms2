@@ -1293,9 +1293,9 @@ class modelContent extends cmsModel {
 
         $table_name = $this->getContentTypeTableName($ctype_name);
 
-        $this->selectOnly('slug');
-        $this->select('date_last_modified');
-        $this->select('title');
+        $this->selectOnly('i.slug');
+        $this->select('i.date_last_modified');
+        $this->select('i.title');
 
         if ($fields) {
             foreach ($fields as $field) {
@@ -1592,24 +1592,58 @@ class modelContent extends cmsModel {
 //============================================================================//
 //============================================================================//
 
-    public function deleteCategory($ctype_name, $id, $is_delete_content = false) {
+    public function deleteCategory($ctype_name, $id, $is_delete_content = false, $move_category_id = 1) {
 
         $category = $this->getCategory($ctype_name, $id);
 
-        $this->filterCategory($ctype_name, $category, true, true);
+        $ctype_table    = $this->getContentTypeTableName($ctype_name);
+        $cat_bind_table = $ctype_table . '_cats_bind';
+        $cat_tmp_table  = "tmp_{$ctype_name}_delete_categories";
+
+        // Временная таблица для вложенных категорий
+        $this->db->query("CREATE TEMPORARY TABLE {#}{$cat_tmp_table} (id INT UNSIGNED NOT NULL PRIMARY KEY) ENGINE=MEMORY;");
+        $this->db->query("INSERT INTO {#}{$cat_tmp_table} (id)
+                            SELECT c.id FROM {#}{$ctype_table}_cats c
+                            INNER JOIN {#}{$ctype_table}_cats root
+                                ON root.id = '{$category['id']}'
+                                AND c.ns_left >= root.ns_left
+                                AND c.ns_right <= root.ns_right
+                                AND c.ns_differ = root.ns_differ;");
+
+        // Удаляем дополнительные связи с удаляемыми категориями
+        $this->joinInner($ctype_table, 'a', 'a.id = i.item_id')->
+               joinInner($cat_tmp_table, 'd', 'd.id = i.category_id')->
+               filter('a.category_id != i.category_id')->
+               deleteFiltered($cat_bind_table);
 
         if (!$is_delete_content) {
-
-            $this->updateFiltered($this->getContentTypeTableName($ctype_name), [
-                'category_id' => 1
-            ]);
+            // Обновляем основные категории
+            $this->joinInner($cat_tmp_table, 'd', 'd.id = i.category_id')->
+                    updateFiltered($ctype_table, [
+                        'category_id' => $move_category_id
+                    ]);
+            // Удаляем старые связи, если у записи уже есть связь с категорией $move_category_id
+            $this->joinInner($cat_tmp_table, 'd', 'd.id = i.category_id')->
+                   joinInner($cat_bind_table, 'b', 'b.item_id = i.item_id')->
+                   filterEqual('b.category_id', $move_category_id)->
+                   deleteFiltered($cat_bind_table);
+            // Заменяем оставшиеся связи на категорию $move_category_id
+            $this->joinInner($cat_tmp_table, 'd', 'd.id = i.category_id')->
+                    updateFiltered($cat_bind_table, [
+                        'category_id' => $move_category_id
+                    ]);
 
         } else {
+
+            // Дополнительные связи мы удалили выше
+            $this->joinInner($cat_tmp_table, 'd', 'd.id = i.category_id');
 
             $this->disableDeleteFilter()->disableApprovedFilter()->
                     disablePubFilter()->disablePrivacyFilter();
 
-            $items = $this->getContentItems($ctype_name);
+            $this->order_by = false;
+
+            $items = $this->limit(false)->getContentItemsForSitemap($ctype_name, ['i.id']);
 
             if ($items) {
                 foreach ($items as $item) {
@@ -1617,6 +1651,9 @@ class modelContent extends cmsModel {
                 }
             }
         }
+
+        // Удаляем временную таблицу
+        $this->db->query("DROP TEMPORARY TABLE IF EXISTS {#}{$cat_tmp_table};");
 
         $this->unbindContentProps($ctype_name, $id);
 

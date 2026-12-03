@@ -63,6 +63,10 @@
     define('LANG_CONTENT_PRIVATE_FRIEND_ITEMS', 'Private %s of friends');
     define('LANG_CONTENT_PRIVATE_FRIEND_INFO', '%s available only to author\'s friends <a href="%s">%s</a>');
     define('LANG_CONTENT_ITEM_IN_TRASH', 'The item is in the trash');
+    define('LANG_CONTENT_DELETE_CATEGORY_ITEMS', 'Delete all items belonging to this category');
+    define('LANG_CONTENT_DELETE_CATEGORY_ITEMS_HINT', 'Items for which this category is set as an additional category will remain on the site. Only their association with this category will be removed.');
+    define('LANG_CONTENT_MOVE_CATEGORY_ITEMS', 'Move items to category');
+    define('LANG_CONTENT_MOVE_CATEGORY_ITEMS_HINT', 'All items from the category being deleted will be moved to the selected category. Items for which this category is set as an additional category will not be transferred. Only their association with this category will be removed.');
     //WIDGETS
     define('LANG_WP_CONTENT_ALL_PAGES',     '%s: All pages');
     define('LANG_WP_CONTENT_LIST',          '%s: List view');

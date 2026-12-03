@@ -63,6 +63,10 @@
     define('LANG_CONTENT_PRIVATE_FRIEND_ITEMS', 'Приватные %s друзей');
     define('LANG_CONTENT_PRIVATE_FRIEND_INFO', '%s только для друзей пользователя <a href="%s">%s</a>');
     define('LANG_CONTENT_ITEM_IN_TRASH', 'Запись находится в корзине');
+    define('LANG_CONTENT_DELETE_CATEGORY_ITEMS', 'Удалить все записи, относящиеся к этой категории');
+    define('LANG_CONTENT_DELETE_CATEGORY_ITEMS_HINT', 'Записи, для которых удаляемая категория указана как дополнительная, останутся на сайте. Из них будет удалена только связь с этой категорией.');
+    define('LANG_CONTENT_MOVE_CATEGORY_ITEMS', 'Перенести записи в категорию');
+    define('LANG_CONTENT_MOVE_CATEGORY_ITEMS_HINT', 'Все записи из удаляемой категории будут перенесены в выбранную категорию. Записи, для которых удаляемая категория указана как дополнительная, не будут перенесены. Из них будет удалена только связь с этой категорией.');
     //WIDGETS
     define('LANG_WP_CONTENT_ALL_PAGES',      '%s: Все страницы');
     define('LANG_WP_CONTENT_LIST',           '%s: Просмотр списка');

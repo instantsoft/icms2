@@ -59,7 +59,11 @@ function grid_log($controller, $model) {
         'system_id' => [
             'title'   => LANG_BILLING_DEPOSIT_SYSTEM,
             'handler' => function ($value, $row) {
-                return $value ? $row['system_title'] : '&mdash;';
+                $v = $value ? $row['system_title'] : '&mdash;';
+                if (!empty($row['system_payment_id'])) {
+                    $v .= ' #' . $row['system_payment_id'];
+                }
+                return $v;
             },
             'filter' => 'exact',
             'filter_select' => [

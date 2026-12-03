@@ -4,7 +4,7 @@ class actionAdminClearCache extends cmsAction {
 
     public function run($type) {
 
-        if (!in_array($type, ['css', 'js'])) {
+        if (!in_array($type, ['css', 'js'], true)) {
             return cmsCore::error404();
         }
 

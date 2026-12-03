@@ -58,12 +58,11 @@ class actionAdminCtypesProps extends cmsAction {
                 ]
             ],
             [
-                'class' => 'delete_folder d-none datagrid_change datagrid_csrf',
+                'class' => 'delete_folder d-none datagrid_change ajax-modal',
                 'title' => LANG_DELETE_CATEGORY,
                 'data'  => [
                     'href'  => $this->cms_template->href_to('content', ['cats_delete', $this->ctype['id']])
-                ],
-                'confirm' => LANG_DELETE_CATEGORY_CONFIRM
+                ]
             ]
         ];
 

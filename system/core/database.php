@@ -653,31 +653,35 @@ class cmsDatabase {
      * @param boolean $array_as_json Переходная опция для миграции с Yaml на Json
      * @return boolean
      */
-    public function update($table, $where, $data, $skip_check_fields = false, $array_as_json = false){
+    public function update($table, $where, $data, $skip_check_fields = false, $array_as_json = false) {
 
-        if(empty($data)){ return false; }
+        if (empty($data)) {
+            return false;
+        }
 
-        if(!$skip_check_fields){
+        if (!$skip_check_fields) {
             $table_fields = $this->getTableFields($table);
         }
 
         $set = [];
 
-        foreach ($data as $field=>$value) {
-            if(!$skip_check_fields && !in_array($field, $table_fields)){
+        foreach ($data as $field => $value) {
+            if (!$skip_check_fields && !in_array($field, $table_fields)) {
                 continue;
             }
             $value = $this->prepareValue($field, $value, $array_as_json);
             $set[] = "`{$field}` = {$value}";
         }
 
-        if(!$set){ return false; }
+        if (!$set) {
+            return false;
+        }
 
         $set = implode(', ', $set);
 
         $sql = "UPDATE {#}{$table} i SET {$set} WHERE {$where}";
 
-        if ($this->query($sql)) { return true; } else { return false; }
+        return $this->query($sql) ? true : false;
     }
 
     /**
@@ -786,7 +790,7 @@ class cmsDatabase {
      * @param string $where Критерии запроса
      * @return boolean
      */
-    public function delete($table_name, $where){
+    public function delete(string $table_name, string $where) {
         $where = str_replace('i.', '', $where);
         return $this->query("DELETE FROM {#}{$table_name} WHERE {$where}");
     }

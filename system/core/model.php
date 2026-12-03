@@ -529,29 +529,73 @@ class cmsModel {
 //============================================================================//
 //============================================================================//
 
-    public function delete($table_name, $id, $by_field='id'){
-        $this->filterEqual($by_field, $id);
-        return $this->deleteFiltered($table_name);
+    public function delete(string $table_name, $id, string $by_field = 'id') {
+        return $this->filterEqual($by_field, $id)->
+                deleteFiltered($table_name);
     }
 
-    public function deleteFiltered($table_name){
-        $where = $this->where;
+    public function deleteFiltered(string $table_name) {
+
+        $sql = "DELETE i FROM {#}{$table_name} i" . PHP_EOL;
+
+        if ($this->join) {
+            $sql .= $this->join;
+        }
+
+        if ($this->where) {
+            $sql .= 'WHERE ' . $this->where;
+        }
+
         $this->resetFilters();
-        return $this->db->delete($table_name, $where);
+
+        return $this->db->query($sql);
     }
 
 //============================================================================//
 //============================================================================//
 
-    public function update($table_name, $id, $data, $skip_check_fields = false, $array_as_json = false){
-        $this->filterEqual('id', $id);
-        return $this->updateFiltered($table_name, $data, $skip_check_fields, $array_as_json);
+    public function update(string $table_name, $id, array $data, $skip_check_fields = false, $array_as_json = false) {
+        return $this->filterEqual('id', $id)->
+                updateFiltered($table_name, $data, $skip_check_fields, $array_as_json);
     }
 
-    public function updateFiltered($table_name, $data, $skip_check_fields = false, $array_as_json = false){
-        $where = $this->where;
+    public function updateFiltered(string $table_name, array $data, $skip_check_fields = false, $array_as_json = false) {
+
+        if (!$data) { return false; }
+
+        if (!$skip_check_fields) {
+            $table_fields = $this->db->getTableFields($table_name);
+        }
+
+        $set = [];
+
+        foreach ($data as $field => $value) {
+            if (!$skip_check_fields && !in_array($field, $table_fields)) {
+                continue;
+            }
+            $value = $this->db->prepareValue($field, $value, $array_as_json);
+            $set[] = "`{$field}` = {$value}";
+        }
+
+        if (!$set) { return false; }
+
+        $set = implode(', ', $set);
+
+        $sql = "UPDATE {#}{$table_name} i" . PHP_EOL;
+
+        if ($this->join) {
+            $sql .= $this->join;
+        }
+
+        $sql .= "SET {$set}" . PHP_EOL;
+
+        if ($this->where) {
+            $sql .= 'WHERE ' . $this->where;
+        }
+
         $this->resetFilters();
-        return $this->db->update($table_name, $where, $data, $skip_check_fields, $array_as_json);
+
+        return $this->db->query($sql) ? true : false;
     }
 
 //============================================================================//
