@@ -745,6 +745,7 @@ class cmsGrid {
                 $flag_toggle_url = $column['flag_toggle'] ?? false;
                 if ($flag_toggle_url) {
                     $flag_toggle_url = string_replace_keys_values($flag_toggle_url, $row);
+                    $flag_toggle_url .= (strpos($flag_toggle_url, '?') !== false ? '&' : '?') . 'csrf_token=' . cmsForm::getCSRFToken();
                 }
 
                 $row_column['flag_class'] = $column['flag'] === true ? 'flag' : $column['flag'];

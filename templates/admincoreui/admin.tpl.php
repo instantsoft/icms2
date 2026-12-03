@@ -78,7 +78,7 @@
                 <li class="nav-item px-3" id="site_off_notice">
                     <span class="btn btn-warning">
                         <?php html_svg_icon('solid', 'exclamation-triangle'); ?>
-                        <?php printf(ERR_SITE_OFFLINE_FULL, href_to('admin', 'settings', 'siteon')); ?>
+                        <?php printf(ERR_SITE_OFFLINE_FULL, href_to('admin', 'settings', 'siteon', ['csrf_token' => cmsForm::getCSRFToken()])); ?>
                     </span>
                 </li>
             <?php } ?>

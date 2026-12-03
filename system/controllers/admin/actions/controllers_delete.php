@@ -2,11 +2,7 @@
 
 class actionAdminControllersDelete extends cmsAction {
 
-    public function run($controller_name = null) {
-
-        if (!$controller_name) {
-            return cmsCore::error404();
-        }
+    public function run($controller_name) {
 
         if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
             return cmsCore::error404();

@@ -396,7 +396,7 @@ function widgetToggle(link){
 
     var toggle_url = $('#cp-widgets-layout').data('toggle-url') + '/' + id;
 
-    $.post(toggle_url, {}, function(result){
+    $.post(toggle_url, {csrf_token: icms.forms.getCsrfToken()}, function(result){
         if (result.error){ return; }
         if (result.is_on){
             widget_dom.removeClass('hide').find('.actions .hide').attr('title', LANG_HIDE);
@@ -414,6 +414,7 @@ function widgetsAdd(id, position, widget_dom){
     var template = $('#cp-widgets-layout').data('template');
 
     var data = {
+        csrf_token: icms.forms.getCsrfToken(),
         widget_id: id,
         page_id: page_id,
         position: position,

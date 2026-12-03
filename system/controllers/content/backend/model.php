@@ -270,15 +270,6 @@ class modelBackendContent extends modelContent {
         return true;
     }
 
-    public function reorderContentTypes($ctypes_ids_list){
-
-        $this->reorderByList('content_types', $ctypes_ids_list);
-
-        cmsCache::getInstance()->clean('content.types');
-
-        return true;
-    }
-
 //============================================================================//
 //=======================   Структуры таблиц   ===============================//
 //============================================================================//

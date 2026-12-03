@@ -2,7 +2,7 @@
 
 class actionAdminCredits extends cmsAction {
 
-    public function run($do = false) {
+    public function run() {
 
         $credits_text = file_get_contents(cmsConfig::get('root_path') . 'credits.txt');
 

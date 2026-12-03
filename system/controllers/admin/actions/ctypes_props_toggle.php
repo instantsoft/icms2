@@ -4,9 +4,9 @@
  */
 class actionAdminCtypesPropsToggle extends cmsAction {
 
-    public function run($ctype_id = null, $prop_id = null) {
+    public function run($ctype_id, $prop_id) {
 
-        if (!$ctype_id || !$prop_id) {
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
             return $this->cms_template->renderJSON([
                 'error' => true
             ]);

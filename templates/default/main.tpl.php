@@ -34,7 +34,7 @@
         <?php if (!$config->is_site_on){ ?>
             <div id="site_off_notice">
                 <?php if (cmsUser::isAdmin()){ ?>
-                    <?php printf(ERR_SITE_OFFLINE_FULL, href_to('admin', 'settings', 'siteon')); ?>
+                    <?php printf(ERR_SITE_OFFLINE_FULL, href_to('admin', 'settings', 'siteon', ['csrf_token' => cmsForm::getCSRFToken()])); ?>
                 <?php } else { ?>
                     <?php echo ERR_SITE_OFFLINE; ?>
                 <?php } ?>

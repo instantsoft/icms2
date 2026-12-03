@@ -2,15 +2,26 @@
 
 class actionAdminWidgetsToggle extends cmsAction {
 
-    public function run($id = null) {
+    public function run($id) {
 
-        if (!$id || !is_numeric($id)) {
+        if (!is_numeric($id)) {
+            return $this->cms_template->renderJSON([
+                'error' => true
+            ]);
+        }
+
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
             return $this->cms_template->renderJSON([
                 'error' => true
             ]);
         }
 
         $i = $this->model->getItemByField('widgets_bind_pages', 'id', $id);
+        if (!$i) {
+            return $this->cms_template->renderJSON([
+                'error' => true
+            ]);
+        }
 
         $is_active = $i['is_enabled'] ? 0 : 1;
 

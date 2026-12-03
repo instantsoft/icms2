@@ -4,9 +4,9 @@
  */
 class actionAdminContentItemToggle extends cmsAction {
 
-    public function run($ctype_name = false, $item_id = false) {
+    public function run($ctype_name, $item_id) {
 
-        if (!$ctype_name || !$item_id) {
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
             return $this->cms_template->renderJSON([
                 'error' => true
             ]);

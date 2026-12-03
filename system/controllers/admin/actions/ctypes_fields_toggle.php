@@ -4,12 +4,17 @@
  */
 class actionAdminCtypesFieldsToggle extends cmsAction {
 
-    public function run($mode = null, $ctype_id = null, $field_id = null) {
+    public function run($mode, $ctype_id, $field_id) {
+
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return $this->cms_template->renderJSON([
+                'error' => true
+            ]);
+        }
 
         $modes = ['list' => 'is_in_list', 'item' => 'is_in_item', 'enable' => 'is_enabled'];
 
-        if (!isset($modes[$mode]) || !$ctype_id || !$field_id) {
-
+        if (!isset($modes[$mode])) {
             return $this->cms_template->renderJSON([
                 'error' => true
             ]);

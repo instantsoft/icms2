@@ -38,7 +38,7 @@
     <div id="site_off_notice" class="py-2 icms-links-inherit-color">
         <?php echo html_svg_icon('solid', 'exclamation-triangle'); ?>
         <?php if (cmsUser::isAdmin()){ ?>
-            <?php printf(ERR_SITE_OFFLINE_FULL, href_to('admin', 'settings', 'siteon')); ?>
+            <?php printf(ERR_SITE_OFFLINE_FULL, href_to('admin', 'settings', 'siteon', ['csrf_token' => cmsForm::getCSRFToken()])); ?>
         <?php } else { ?>
             <?php echo ERR_SITE_OFFLINE; ?>
         <?php } ?>

@@ -1,18 +1,18 @@
 <?php
-
+/**
+ * @property \modelAdmin $model
+ */
 class actionAdminControllersToggle extends cmsAction {
 
-    public function run($id = false) {
+    public function run($id) {
 
-        if (!$id) {
-
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
             return $this->cms_template->renderJSON([
                 'error' => true
             ]);
         }
 
         $item = $this->model->getItemByField('controllers', 'id', $id);
-
         if (!$item) {
             return $this->cms_template->renderJSON([
                 'error' => true

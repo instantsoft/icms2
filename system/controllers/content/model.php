@@ -1657,6 +1657,9 @@ class modelContent extends cmsModel {
 
         $this->unbindContentProps($ctype_name, $id);
 
+        cmsCache::getInstance()->clean('content.list.' . $ctype_name);
+        cmsCache::getInstance()->clean('content.item.' . $ctype_name);
+
         return parent::deleteCategory($ctype_name, $id);
     }
 

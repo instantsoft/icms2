@@ -4,6 +4,10 @@ class actionAdminSettingsSiteon extends cmsAction {
 
     public function run() {
 
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return $this->redirectBack();
+        }
+
         $result = cmsConfig::getInstance()->update('is_site_on', 1);
 
         if (!$result) {

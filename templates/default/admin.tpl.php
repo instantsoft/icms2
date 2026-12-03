@@ -13,7 +13,7 @@
         <h1>😞</h1>
         <p>Шаблон больше не поддерживается</p>
         <p>The template is no longer supported</p>
-        <a href="<?php echo href_to('admin', 'settings', ['switch_template', 'admincoreui']); ?>">
+        <a href="<?php echo href_to('admin', 'settings', ['switch_template', 'admincoreui'], ['csrf_token' => cmsForm::getCSRFToken()]); ?>">
             Нажмите, чтобы переключиться на CoreUI
         </a>
     </section>

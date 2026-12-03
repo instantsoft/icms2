@@ -95,6 +95,12 @@ class cmsBackend extends cmsController {
      */
     public function actionToggleItem($item_id = 0, $table = '', $field = 'is_pub', $zero_as_null = false, $flag_on = null) {
 
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return $this->cms_template->renderJSON([
+                'error' => true
+            ]);
+        }
+
         if (!$item_id || !$table || !is_numeric($item_id) || $this->validate_regexp("/^([a-z0-9\_{}]*)$/", urldecode($table)) !== true) {
             return $this->cms_template->renderJSON([
                 'error' => true
