@@ -5,7 +5,7 @@
     <?php if ($friends){ ?>
 
         <form action="<?php echo $this->href_to('invite_friends', $group_id); ?>" method="post">
-
+            <?php echo html_csrf_token(); ?>
             <div class="list">
 
                 <?php

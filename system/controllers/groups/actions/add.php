@@ -1,10 +1,14 @@
 <?php
-
+/**
+ * @property \modelGroups $model
+ */
 class actionGroupsAdd extends cmsAction {
 
-    public function run(){
+    public function run() {
 
-        if (!cmsUser::isAllowed('groups', 'add')) { cmsCore::error404(); }
+        if (!cmsUser::isAllowed('groups', 'add')) {
+            return cmsCore::error404();
+        }
 
         $form = $this->getGroupForm();
 
@@ -18,19 +22,19 @@ class actionGroupsAdd extends cmsAction {
 
         // Заполняем поля значениями по умолчанию, взятыми из профиля пользователя
         // (для тех полей, в которых это включено)
-        foreach($fields as $field){
-            if (!empty($field['options']['profile_value'])){
+        foreach ($fields as $field) {
+            if (!empty($field['options']['profile_value'])) {
                 $group[$field['name']] = $this->cms_user->{$field['options']['profile_value']};
             }
         }
 
         $is_premoderation = cmsUser::isAllowed('groups', 'add', 'premod') && !$this->cms_user->is_admin;
 
-        if ($is_submitted){
+        if ($is_submitted) {
 
             $errors = $form->validate($this, $group);
 
-            if (!$errors){
+            if (!$errors) {
 
                 $group['owner_id'] = $this->cms_user->id;
 
@@ -44,15 +48,15 @@ class actionGroupsAdd extends cmsAction {
 
                 $parents = $this->controller_content->model->getContentTypeParents(null, $this->name);
 
-                if($parents){
-                    $this->controller_content->bindItemToParents(array(
+                if ($parents) {
+                    $this->controller_content->bindItemToParents([
                         'id'         => null,
                         'name'       => $this->name,
                         'controller' => $this->name
-                    ), $group, $parents);
+                    ], $group, $parents);
                 }
 
-                if (!$group['is_approved']){
+                if (!$group['is_approved']) {
 
                     $group['page_url'] = href_to_abs('groups', $group['slug']);
 
@@ -60,7 +64,7 @@ class actionGroupsAdd extends cmsAction {
 
                     $succes_text = cmsCore::getController('moderation')->requestModeration('groups', $group);
 
-                    if($succes_text){
+                    if ($succes_text) {
                         cmsUser::addSessionMessage($succes_text, 'info');
                     }
 
@@ -68,14 +72,12 @@ class actionGroupsAdd extends cmsAction {
                     cmsEventsManager::hook('content_groups_after_add_approve', $group);
                 }
 
-                $this->redirectToAction($group['slug']);
-
+                return $this->redirectToAction($group['slug']);
             }
 
-            if ($errors){
+            if ($errors) {
                 cmsUser::addSessionMessage(LANG_FORM_ERRORS, 'error');
             }
-
         }
 
         $page_title = LANG_GROUPS_ADD;
@@ -85,15 +87,14 @@ class actionGroupsAdd extends cmsAction {
         $this->cms_template->addBreadcrumb(LANG_GROUPS, href_to($this->name));
         $this->cms_template->addBreadcrumb($page_title);
 
-        return $this->cms_template->render('group_edit', array(
+        return $this->cms_template->render('group_edit', [
             'is_premoderation' => $is_premoderation,
-            'do'         => 'add',
-            'page_title' => $page_title,
-            'group'      => $group,
-            'form'       => $form,
-            'errors'     => $errors ?? false
-        ));
-
+            'do'               => 'add',
+            'page_title'       => $page_title,
+            'group'            => $group,
+            'form'             => $form,
+            'errors'           => $errors ?? false
+        ]);
     }
 
 }

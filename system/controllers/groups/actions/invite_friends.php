@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @property \modelGroups $model
+ */
 class actionGroupsInviteFriends extends cmsAction {
 
     public function run($group_id) {
@@ -18,6 +20,10 @@ class actionGroupsInviteFriends extends cmsAction {
         $friends = $this->model->getInvitableFriends($group_id, $this->cms_user->id);
 
         if ($this->request->has('submit') && $friends) {
+
+            if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+                return cmsCore::error404();
+            }
 
             $friends_list = $this->request->get('friends', []);
             $invited_list = [];

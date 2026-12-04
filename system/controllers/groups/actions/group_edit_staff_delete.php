@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @property \modelGroups $model
+ */
 class actionGroupsGroupEditStaffDelete extends cmsAction {
 
     public $lock_explicit_call = true;
@@ -7,6 +9,10 @@ class actionGroupsGroupEditStaffDelete extends cmsAction {
     public function run($group) {
 
         if (!$this->request->isAjax()) {
+            return cmsCore::error404();
+        }
+
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
             return cmsCore::error404();
         }
 

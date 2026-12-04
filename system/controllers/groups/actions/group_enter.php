@@ -1,90 +1,95 @@
 <?php
-
+/**
+ * @property \modelGroups $model
+ */
 class actionGroupsGroupEnter extends cmsAction {
 
     public $lock_explicit_call = true;
 
-    public function run($group){
+    public function run($group) {
 
-        if(!$this->cms_user->is_logged){ cmsCore::error404(); }
-
-        if($group['access']['is_member'] || $group['join_policy'] == groups::JOIN_POLICY_FREE){
-            $this->redirectToAction($group['slug']);
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return cmsCore::error404();
         }
 
-        if ($this->model->getMembership($group['id'], $this->cms_user->id)){
-            $this->redirectToAction($group['slug']);
+        if (!$this->cms_user->is_logged) {
+            return cmsCore::error404();
+        }
+
+        if ($group['access']['is_member'] || $group['join_policy'] == groups::JOIN_POLICY_FREE) {
+            return $this->redirectToAction($group['slug']);
+        }
+
+        if ($this->model->getMembership($group['id'], $this->cms_user->id)) {
+            return $this->redirectToAction($group['slug']);
         }
 
         $is_send_request = $this->model->getInviteRequest($group['id'], $this->cms_user->id);
 
-        if($is_send_request){
+        if ($is_send_request) {
 
             cmsUser::addSessionMessage(LANG_GROUPS_REQ_ERROR, 'error');
 
-            $this->redirectToAction($group['slug']);
-
+            return $this->redirectToAction($group['slug']);
         }
 
-        $this->model->addInvite(array(
+        $this->model->addInvite([
             'group_id' => $group['id'],
             'user_id'  => $this->cms_user->id
-        ));
+        ]);
 
         $messenger = cmsCore::getController('messages');
 
         $staff = $this->model->getMembers($group['id'], groups::ROLE_STAFF);
 
-        foreach($staff as $user){
+        foreach ($staff as $user) {
 
             $messenger->clearRecipients()->addRecipient($user['id']);
 
             //
             // Личное сообщение
             //
-            $sender_link = '<a href="'.href_to_profile($this->cms_user).'">'.$this->cms_user->nickname.'</a>';
-            $group_link = '<a href="'.href_to('groups', $group['id']).'">'.$group['title'].'</a>';
+            $sender_link = '<a href="' . href_to_profile($this->cms_user) . '">' . $this->cms_user->nickname . '</a>';
+            $group_link  = '<a href="' . href_to('groups', $group['slug']) . '">' . $group['title'] . '</a>';
 
-            $notice = array(
+            $notice = [
                 'content' => sprintf(LANG_GROUPS_REQUEST_NOTICE, $sender_link, $group_link),
-                'options' => array(
+                'options' => [
                     'is_closeable' => true
-                ),
-                'actions' => array(
-                    'accept' => array(
-                        'title' => LANG_ACCEPT,
+                ],
+                'actions' => [
+                    'accept'  => [
+                        'title'      => LANG_ACCEPT,
                         'controller' => $this->name,
                         'action'     => 'accept_request',
-                        'params'     => array($group['id'], $this->cms_user->id)
-                    ),
-                    'decline' => array(
+                        'params'     => [$group['id'], $this->cms_user->id]
+                    ],
+                    'decline' => [
                         'title'      => LANG_DECLINE,
                         'controller' => $this->name,
                         'action'     => 'decline_request',
-                        'params'     => array($group['id'], $this->cms_user->id)
-                    )
-                )
-            );
+                        'params'     => [$group['id'], $this->cms_user->id]
+                    ]
+                ]
+            ];
 
             $messenger->sendNoticePM($notice, 'groups_invite');
 
             //
             // E-mail
             //
-            $messenger->sendNoticeEmail('groups_request', array(
+            $messenger->sendNoticeEmail('groups_request', [
                 'user_nickname' => $this->cms_user->nickname,
                 'user_url'      => href_to_profile($this->cms_user, false, true),
                 'group_title'   => $group['title'],
-                'group_url'     => href_to_abs('groups', $group['id']),
-                'requests_url'  => href_to_abs('groups', $group['id'], array('edit', 'requests'))
-            ), 'groups_invite');
-
+                'group_url'     => href_to_abs('groups', $group['slug']),
+                'requests_url'  => href_to_abs('groups', $group['slug'], ['edit', 'requests'])
+            ], 'groups_invite');
         }
 
         cmsUser::addSessionMessage(LANG_GROUPS_REQ_SUCCESS, 'success');
 
-        $this->redirectToAction($group['slug']);
-
+        return $this->redirectToAction($group['slug']);
     }
 
 }

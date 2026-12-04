@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @property \modelGroups $model
+ */
 class actionGroupsGroupEditRoles extends cmsAction {
 
     public $lock_explicit_call = true;
@@ -29,6 +31,10 @@ class actionGroupsGroupEditRoles extends cmsAction {
     }
 
     public function submit($group) {
+
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return cmsCore::error404();
+        }
 
         $role = trim(strip_tags($this->request->get('role', '')));
         if (!$role) {

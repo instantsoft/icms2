@@ -86,7 +86,7 @@ class actionMessagesNoticeAction extends cmsAction {
         if (isset($action['href'])) {
             $result = [
                 'error' => false,
-                'href'  => $action['href']
+                'href'  => $action['href'] . (strpos($action['href'], '?') !== false ? '&' : '?') . 'csrf_token=' . cmsForm::getCSRFToken()
             ];
         }
 

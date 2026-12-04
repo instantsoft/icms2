@@ -1,10 +1,16 @@
 <?php
-
+/**
+ * @property \modelGroups $model
+ */
 class actionGroupsGroupApprove extends cmsAction {
 
     public $lock_explicit_call = true;
 
     public function run($group) {
+
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return cmsCore::error404();
+        }
 
         if (!$group['access']['is_moderator']) {
             return cmsCore::error404();

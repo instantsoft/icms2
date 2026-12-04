@@ -8,7 +8,7 @@
         ?>
 
         <form action="<?php echo $this->href_to('invite', $invited_id); ?>" method="post">
-
+            <?php echo html_csrf_token(); ?>
             <div class="list">
                 <?php echo html_select('group_id', $items); ?>
             </div>

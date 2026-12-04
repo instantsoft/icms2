@@ -15,7 +15,7 @@ icms.groups = (function ($) {
         $('.ajax-request').on('click', function(){
             var current_user = $(this).closest('.item');
             $(current_user).find('.dropdown > button').addClass('loading').css('background-image', false);
-            $.post($(this).attr('href'), {}, function(result){
+            $.post($(this).attr('href'), {csrf_token: icms.forms.getCsrfToken()}, function(result){
                 if (result.error){
                     return false;
                 }
@@ -51,7 +51,7 @@ icms.groups = (function ($) {
 
         $('#role-submit').addClass('is-busy');
 
-        $.post(this.url_submit, {role: role}, function(result){
+        $.post(this.url_submit, {role: role, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             $('#role_input').val('');
 
@@ -78,7 +78,7 @@ icms.groups = (function ($) {
 
         $('.icms-group-roles__save', list_item).addClass('is-busy');
 
-        $.post(this.url_submit, {role: role, role_id: id}, function(result){
+        $.post(this.url_submit, {role: role, role_id: id, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             $('.icms-group-roles__save', list_item).removeClass('is-busy');
 
@@ -103,7 +103,7 @@ icms.groups = (function ($) {
 
         $('.icms-group-roles__delete', list_item).addClass('is-busy');
 
-        $.post(this.url_delete, {role_id: id}, function(result){
+        $.post(this.url_delete, {role_id: id, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             if (result.error){
                 $('.icms-group-roles__delete', list_item).removeClass('is-busy');
@@ -136,7 +136,7 @@ icms.groups = (function ($) {
 
         $(btn).addClass('is-busy');
 
-        $.post(this.url_submit, {name: name}, function(result){
+        $.post(this.url_submit, {name: name, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             $('#staff-username').val('');
 
@@ -162,7 +162,7 @@ icms.groups = (function ($) {
 
         $(link).addClass('is-busy');
 
-        $.post(this.url_delete, {staff_id: id}, function(result){
+        $.post(this.url_delete, {staff_id: id, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             if (result.error){
                 $(link).removeClass('is-busy');

@@ -10,7 +10,7 @@ icms.groups = (function ($) {
             var current_user = $(this).closest('.item');
             $(current_user).find('.group_menu_title').addClass('loading').css('background-image', false);
             $('body').trigger('click');
-            $.post($(this).attr('href'), {}, function(result){
+            $.post($(this).attr('href'), {csrf_token: icms.forms.getCsrfToken()}, function(result){
                 if (result.error){
                     return false;
                 }
@@ -31,7 +31,7 @@ icms.groups = (function ($) {
         $('#role-submit').hide();
         $('#group_role_add .loading-icon').show();
 
-        $.post(this.url_submit, {role: role}, function(result){
+        $.post(this.url_submit, {role: role, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             $('#role_input').val('');
 
@@ -61,7 +61,7 @@ icms.groups = (function ($) {
         $('.ajaxlink', list_item).hide();
         $('.loading-icon', list_item).show();
 
-        $.post(this.url_submit, {role: role, role_id: id}, function(result){
+        $.post(this.url_submit, {role: role, role_id: id, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             $('.ajaxlink', list_item).show();
             $('.loading-icon', list_item).hide();
@@ -89,7 +89,7 @@ icms.groups = (function ($) {
         $('.ajaxlink', list_item).hide();
         $('.loading-icon', list_item).show();
 
-        $.post(this.url_delete, {role_id: id}, function(result){
+        $.post(this.url_delete, {role_id: id, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             if (result.error){
                 $('.ajaxlink', list_item).show();
@@ -123,7 +123,7 @@ icms.groups = (function ($) {
         $('#group_staff_add #staff-submit').hide();
         $('#group_staff_add .loading-icon').show();
 
-        $.post(this.url_submit, {name: name}, function(result){
+        $.post(this.url_submit, {name: name, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             $('#staff-username').val('');
 
@@ -150,7 +150,7 @@ icms.groups = (function ($) {
         $('.ajaxlink', list_item).hide();
         $('.loading-icon', list_item).show();
 
-        $.post(this.url_delete, {staff_id: id}, function(result){
+        $.post(this.url_delete, {staff_id: id, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             if (result.error){
                 $('.ajaxlink', list_item).show();

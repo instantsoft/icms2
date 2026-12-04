@@ -282,11 +282,11 @@ class groups extends cmsFrontend {
             )
         )));
         if(!empty($group['roles'])){
-            $form->addField($fieldset_id, new fieldList('join_roles', array(
+            $form->addField($fieldset_id, new fieldList('join_roles', [
                 'title'              => LANG_GROUPS_JOIN_ROLES,
-                'items'              => (array(null => '') + $group['roles']),
+                'items'              => (['' => ''] + $group['roles']),
                 'is_chosen_multiple' => true
-            )));
+            ]));
         }
         $form->addField($fieldset_id, new fieldList('is_closed', array(
             'title' => LANG_GROUPS_GROUP_IS_CLOSED,
@@ -736,105 +736,112 @@ class groups extends cmsFrontend {
 
         $users_options = cmsController::loadOptions('users');
 
-        $tool_buttons = array();
+        $tool_buttons = [];
 
-        if (!$group['is_approved'] && $group['access']['is_moderator']){
-            $tool_buttons['groups_accept'] = array(
+        if (!$group['is_approved'] && $group['access']['is_moderator']) {
+            $tool_buttons['groups_accept'] = [
                 'title'   => LANG_MODERATION_APPROVE,
                 'options' => ['class' => 'accept', 'icon' => 'check-double'],
-                'url'     => href_to('groups', $group['slug'], array('approve'))
-            );
+                'url'     => href_to('groups', $group['slug'], ['approve']),
+                'data'    => ['confirm' => LANG_MODERATION_APPROVE . '?']
+            ];
         }
 
-        if ($group['access']['is_can_edit']){
-            $tool_buttons['groups_edit'] = array(
+        if ($group['access']['is_can_edit']) {
+            $tool_buttons['groups_edit'] = [
                 'title'   => LANG_GROUPS_EDIT,
                 'options' => ['class' => 'settings', 'icon' => 'cogs'],
-                'url'     => href_to('groups', $group['slug'], array('edit'))
-            );
+                'url'     => href_to('groups', $group['slug'], ['edit'])
+            ];
         }
 
-        if ($group['access']['is_owner'] || $group['access']['is_moderator']){
-            $tool_buttons['change_owner'] = array(
+        if ($group['access']['is_owner'] || $group['access']['is_moderator']) {
+            $tool_buttons['change_owner'] = [
                 'title'   => LANG_GROUPS_CHANGE_OWNER,
                 'options' => ['class' => 'transfer ajax-modal', 'icon' => 'people-arrows'],
                 'url'     => href_to('groups', $group['slug'], 'change_owner'),
-            );
+            ];
         }
 
-        if ($group['access']['is_can_invite'] && !empty($users_options['is_friends_on'])){
-            $tool_buttons['groups_invite'] = array(
+        if ($group['access']['is_can_invite'] && !empty($users_options['is_friends_on'])) {
+            $tool_buttons['groups_invite'] = [
                 'title'   => LANG_GROUPS_INVITE_FR,
                 'options' => ['class' => 'group_add ajax-modal', 'icon' => 'user-friends'],
                 'url'     => href_to('groups', 'invite_friends', $group['id'])
-            );
+            ];
         }
 
-        if ($group['access']['is_can_invite_users']){
-            $tool_buttons['groups_invite_users'] = array(
+        if ($group['access']['is_can_invite_users']) {
+            $tool_buttons['groups_invite_users'] = [
                 'title'   => LANG_GROUPS_INVITE,
-                'options' => array('class' => 'group_add', 'icon' => 'user-plus'),
+                'options' => ['class' => 'group_add', 'icon' => 'user-plus'],
                 'url'     => href_to('groups', 'invite_users', $group['id'])
-            );
+            ];
         }
 
-        if ($group['access']['is_can_join']){
-            $tool_buttons['groups_join'] = array(
+        if ($group['access']['is_can_join']) {
+            $tool_buttons['groups_join'] = [
                 'title'   => LANG_GROUPS_JOIN,
-                'options' => ['class' => 'user_add', 'confirm' => LANG_GROUPS_JOIN . '?', 'icon' => 'sign-in-alt'],
+                'options' => ['class' => 'user_add', 'icon' => 'sign-in-alt'],
                 'url'     => href_to('groups', $group['slug'], 'join'),
-            );
-        } elseif($this->cms_user->is_logged && !$group['access']['is_member'] && $group['join_policy'] != groups::JOIN_POLICY_FREE){
-            $tool_buttons['groups_enter'] = array(
+                'data'    => ['confirm' => LANG_GROUPS_JOIN . '?']
+            ];
+        } elseif ($this->cms_user->is_logged && !$group['access']['is_member'] && $group['join_policy'] != groups::JOIN_POLICY_FREE) {
+            $tool_buttons['groups_enter'] = [
                 'title'   => LANG_GROUPS_ENTER,
-                'options' => ['class' => 'invites', 'confirm' => LANG_GROUPS_ENTER_CONFIRM, 'icon' => 'sign-in-alt'],
+                'options' => ['class' => 'invites', 'icon' => 'sign-in-alt'],
                 'url'     => href_to('groups', $group['slug'], 'enter'),
-            );
+                'data'    => ['confirm' => LANG_GROUPS_ENTER_CONFIRM]
+            ];
         }
 
-        if ($group['access']['is_member'] && !$group['access']['is_owner']){
-            $tool_buttons['groups_leave'] = array(
+        if ($group['access']['is_member'] && !$group['access']['is_owner']) {
+            $tool_buttons['groups_leave'] = [
                 'title'   => LANG_GROUPS_LEAVE,
-                'options' => ['class' => 'user_delete', 'confirm' => LANG_GROUPS_LEAVE . '?', 'icon' => 'sign-out-alt'],
+                'options' => ['class' => 'user_delete', 'icon' => 'sign-out-alt'],
                 'url'     => href_to('groups', $group['slug'], 'leave'),
-            );
+                'data'    => ['confirm' => LANG_GROUPS_LEAVE . '?']
+            ];
         }
 
-        if ($group['access']['is_can_delete']){
-            if ($group['is_approved']){
-                $tool_buttons['groups_delete'] = array(
+        if ($group['access']['is_can_delete']) {
+            if ($group['is_approved']) {
+                $tool_buttons['groups_delete'] = [
                     'title'   => LANG_GROUPS_DELETE,
                     'options' => ['class' => 'delete ajax-modal', 'icon' => 'minus-circle'],
                     'url'     => href_to('groups', $group['slug'], 'delete')
-                );
+                ];
             } else {
-                $tool_buttons['groups_delete'] = array(
+                $tool_buttons['groups_delete'] = [
                     'title'   => LANG_GROUPS_REFUSE,
                     'options' => ['class' => 'delete ajax-modal', 'icon' => 'minus-square'],
                     'url'     => href_to('groups', $group['slug'], 'delete')
-                );
+                ];
             }
         }
 
-        if ($group['content_counts'] && $group['access']['is_member']){
-            foreach($group['content_counts'] as $ctype_name => $count){
-                if (!$count['is_in_list']) { continue; }
-                if (!$this->isContentAddAllowed($ctype_name, $group)) { continue; }
-                $tool_buttons['groups_add_'.$ctype_name] = array(
+        if ($group['content_counts'] && $group['access']['is_member']) {
+            foreach ($group['content_counts'] as $ctype_name => $count) {
+                if (!$count['is_in_list']) {
+                    continue;
+                }
+                if (!$this->isContentAddAllowed($ctype_name, $group)) {
+                    continue;
+                }
+                $tool_buttons['groups_add_' . $ctype_name] = [
                     'options' => ['class' => 'add', 'icon' => 'plus-circle'],
                     'title'   => sprintf(LANG_CONTENT_ADD_ITEM, $count['title_add']),
                     'url'     => href_to($ctype_name, 'add') . "?group_id={$group['id']}"
-                );
+                ];
             }
         }
 
-        $buttons_hook = cmsEventsManager::hook('group_view_buttons', array(
+        $buttons_hook = cmsEventsManager::hook('group_view_buttons', [
             'profile' => $group,
             'buttons' => $tool_buttons
-        ));
+        ]);
 
         return $buttons_hook['buttons'];
-
     }
 
     public function isContentAddAllowed($ctype_name, $group) {
@@ -881,81 +888,78 @@ class groups extends cmsFrontend {
 
     }
 
-    public function sendInvite($invited_users_list, $group_id){
+    public function sendInvite($invited_users_list, $group_id) {
 
         $group = $this->model->getGroup($group_id);
+        if (!$group) {
+            return cmsCore::error404();
+        }
 
-        if (!$group){ cmsCore::error404(); }
-
-        if (!is_array($invited_users_list)) { $invited_users_list = array($invited_users_list); }
+        if (!is_array($invited_users_list)) {
+            $invited_users_list = [$invited_users_list];
+        }
 
         $messenger = cmsCore::getController('messages');
 
-        foreach($invited_users_list as $invited_id){
+        foreach ($invited_users_list as $invited_id) {
 
             $messenger->clearRecipients()->addRecipient($invited_id);
 
             //
             // Личное сообщение
             //
-            $sender_link = '<a href="'.href_to_profile($this->cms_user).'">'.$this->cms_user->nickname.'</a>';
-            $group_link = '<a href="'.href_to('groups', $group['id']).'">'.$group['title'].'</a>';
+            $sender_link = '<a href="' . href_to_profile($this->cms_user) . '">' . $this->cms_user->nickname . '</a>';
+            $group_link  = '<a href="' . href_to('groups', $group['slug']) . '">' . $group['title'] . '</a>';
 
-            $notice = array(
+            $notice = [
                 'content' => sprintf(LANG_GROUPS_INVITE_NOTICE, $sender_link, $group_link),
-                'options' => array(
+                'options' => [
                     'is_closeable' => true
-                ),
-                'actions' => array(
-                    'accept' => array(
+                ],
+                'actions' => [
+                    'accept'  => [
                         'title' => LANG_ACCEPT,
                         'href'  => href_to('groups', $group['slug'], 'join')
-                    ),
-                    'decline' => array(
+                    ],
+                    'decline' => [
                         'title'      => LANG_DECLINE,
                         'controller' => $this->name,
                         'action'     => 'invite_delete',
-                        'params'     => array($group['id'], $invited_id)
-                    )
-                )
-            );
+                        'params'     => [$group['id'], $invited_id]
+                    ]
+                ]
+            ];
 
             $messenger->sendNoticePM($notice, 'groups_invite');
 
             //
             // E-mail
             //
-            $messenger->sendNoticeEmail('groups_invite', array(
+            $messenger->sendNoticeEmail('groups_invite', [
                 'user_nickname' => $this->cms_user->nickname,
                 'user_url'      => href_to_profile($this->cms_user, false, true),
                 'group_title'   => $group['title'],
-                'group_url'     => href_to_abs('groups', $group['id'])
-            ));
+                'group_url'     => href_to_abs('groups', $group['slug'])
+            ]);
 
-            $this->model->addInvite(array(
+            $this->model->addInvite([
                 'group_id'   => $group['id'],
                 'user_id'    => $this->cms_user->id,
                 'invited_id' => $invited_id
-            ));
-
+            ]);
         }
 
-        if ($this->request->isAjax()){
-
+        if ($this->request->isAjax()) {
             return $this->cms_template->renderJSON(array(
                 'errors'   => false,
                 'text'     => LANG_GROUPS_INVITE_SENT,
                 'callback' => 'inviteFormSuccess'
             ));
-
-        } else {
-
-            cmsUser::addSessionMessage(LANG_GROUPS_INVITE_SENT, 'success');
-
-            $this->redirectBack();
-
         }
 
+        cmsUser::addSessionMessage(LANG_GROUPS_INVITE_SENT, 'success');
+
+        return $this->redirectBack();
     }
 
     public function validate_slug($value){

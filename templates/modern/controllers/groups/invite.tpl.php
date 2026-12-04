@@ -7,6 +7,7 @@
         ?>
 
         <form action="<?php echo $this->href_to('invite', $invited_id); ?>" method="post" class="form-inline">
+            <?php echo html_csrf_token(); ?>
             <?php echo html_select('group_id', $items, '', ['class' => 'mr-3']); ?>
             <?php echo html_submit(LANG_INVITE); ?>
         </form>

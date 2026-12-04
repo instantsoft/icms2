@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @property \users $controller_users
+ */
 class actionGroupsGroupEditRequests extends cmsAction {
 
     public $lock_explicit_call = true;
@@ -14,22 +16,20 @@ class actionGroupsGroupEditRequests extends cmsAction {
             return cmsCore::error404();
         }
 
-        $users_controller = cmsCore::getController('users', $this->request);
-
-        $this->model->filterUsersRequests($group['id'], $users_controller->model);
+        $this->model->filterUsersRequests($group['id'], $this->controller_users->model);
 
         $page_url = href_to($this->name, $group['slug'], ['edit', 'requests']);
 
-        $profiles_list_html = $users_controller->renderProfilesList($page_url, false, [
+        $profiles_list_html = $this->controller_users->renderProfilesList($page_url, false, [
             [
                 'title' => LANG_ACCEPT,
                 'class' => 'ajax-request',
-                'href'  => href_to('groups', 'accept_request', [$group['id'], '{id}'])
+                'href'  => href_to('groups', 'accept_request', [$group['id'], '{id}'], ['csrf_token' => cmsForm::getCSRFToken()])
             ],
             [
                 'title' => LANG_DECLINE,
                 'class' => 'ajax-request',
-                'href'  => href_to('groups', 'decline_request', [$group['id'], '{id}'])
+                'href'  => href_to('groups', 'decline_request', [$group['id'], '{id}'], ['csrf_token' => cmsForm::getCSRFToken()])
             ]
         ]);
 
