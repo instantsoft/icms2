@@ -126,9 +126,6 @@ class content extends cmsFrontend {
 
         $base_url = ($this->cms_config->ctype_default && in_array($ctype['name'], $this->cms_config->ctype_default)) ? '' : $ctype['name'];
 
-        // считаем вручную кол-во вложенных
-        // т.к. у нас могут быть скрытые категории
-        // не используем ($cat['ns_right'] - $cat['ns_left']) - 1
         $childs_count = []; $result['items'] = [];
 
         $root_id = $parent['id'] ?? 1;
@@ -138,12 +135,8 @@ class content extends cmsFrontend {
             $item_id   = 'content.'.$ctype['name'].'.'.$cat['id'].'.'.$menu_item_id;
             $parent_id = 'content.'.$ctype['name'].'.'.$cat['parent_id'].'.'.$menu_item_id;
 
-            if($root_id != $cat['parent_id'] && $cat['parent_id'] > 1){
-                if(!isset($childs_count[$cat['parent_id']])){
-                    $childs_count[$cat['parent_id']] = 1;
-                } else {
-                    $childs_count[$cat['parent_id']] += 1;
-                }
+            if ($root_id != $cat['parent_id'] && $cat['parent_id'] > 1) {
+                $childs_count[$cat['parent_id']] = ($childs_count[$cat['parent_id']] ?? 0) + 1;
             }
 
             $result['items'][$cat['id']] = [
@@ -156,11 +149,9 @@ class content extends cmsFrontend {
 
         }
 
-        if($childs_count){
-            foreach ($childs_count as $id => $count) {
-                if(isset($result['items'][$id])){
-                    $result['items'][$id]['childs_count'] = $count;
-                }
+        foreach ($childs_count as $id => $count) {
+            if(isset($result['items'][$id])){
+                $result['items'][$id]['childs_count'] = $count;
             }
         }
 

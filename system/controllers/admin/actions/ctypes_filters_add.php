@@ -47,7 +47,7 @@ class actionAdminCtypesFiltersAdd extends cmsAction {
 
             $filter['filters'] = [];
 
-            $filter = array_replace_recursive($filter, $form->parse($this->request, true));
+            $filter = array_merge($filter, $form->parse($this->request, true));
 
             $errors = $form->validate($this, $filter);
 

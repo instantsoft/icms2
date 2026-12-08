@@ -151,27 +151,46 @@ class modelMenu extends cmsModel {
 
                     $item['url'] = string_replace_user_properties($item['url']);
 
-                // если URL пункта меню содержит шаблон {controller:action} или с параметрами {controller:action?id=123&foo=bar}
-                } elseif (preg_match('/^{([a-z0-9]+):([a-z0-9_]+)(?:\?([^}]+))?}$/i', $item['url'], $matches)) {
+                // если URL пункта меню содержит шаблон {controller:action} или {controller:action:subject}
+                // или с параметрами {controller:action?id=123&foo=bar} {controller:action:subject?id=123}
+                } elseif (preg_match('/^{([a-z0-9]+):([a-z0-9_]+)(?::([a-z0-9_]+))?(?:\?([^}]+))?}$/i', $item['url'], $matches)) {
 
                     // то вызываем хук menu указанного контроллера
                     $controller = $matches[1];
                     $action     = $matches[2];
+                    $subject    = $matches[3] ?? null;
                     $options    = [];
 
-                    if (!empty($matches[3])) {
-                        parse_str($matches[3], $options);
+                    if (!empty($matches[4])) {
+                        parse_str($matches[4], $options);
                     }
 
                     $hook_result = cmsEventsManager::hook('menu_' . $controller, [
                         'action'        => $action,
                         'options'       => $options,
+                        'subject'       => $subject,
                         'menu_item_id'  => $item['id'],
                         'menu_item_url' => $item['url'],
                         'menu_item'     => $item
                     ], false);
 
                     if (!$hook_result) {
+                        continue;
+                    }
+
+                    // Хук заменяет основной пункт своими пунктами
+                    if (!empty($hook_result['replace'])) {
+
+                        foreach ($hook_result['items'] as $i) {
+                            $i['menu_id'] = $item['menu_id'];
+
+                            $options = $i['options'] ?? [];
+                            $options['class'] = $options['class'] ?? '';
+                            $i['options'] = array_merge($item['options'], $options);
+
+                            $items[$i['id']] = $i;
+                        }
+
                         continue;
                     }
 

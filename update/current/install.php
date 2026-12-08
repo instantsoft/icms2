@@ -29,6 +29,12 @@ function install_package() {
         $core->db->query("INSERT INTO `{#}widgets` (`controller`, `name`, `title`, `author`, `url`, `version`, `is_external`, `files`, `addon_id`, `image_hint_path`) VALUES ('content', 'category_info', 'Информация о категории', 'InstantCMS Team', 'https://instantcms.ru', '2.0', NULL, NULL, NULL, NULL);");
     }
 
+    $res = $core->db->query("SHOW TABLES LIKE '%con\\_%\\_filters'");
+    while ($data = $core->db->fetchRow($res)) {
+        $table_name = str_replace($core->db->prefix, '', $data[0]);
+        $core->db->addTableField($table_name, 'ordering', "int(11) DEFAULT NULL, ADD KEY `ordering` (`ordering`)");
+    }
+
     ////////////////////////////////////////////////////////////////////////////
     ////////////// Новые правила доступа ///////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////

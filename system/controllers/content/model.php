@@ -466,7 +466,7 @@ class modelContent extends cmsModel {
 
         $table_name = $this->getContentTypeTableName($ctype_name, '_filters');
 
-        return $this->get($table_name, function($item, $model){
+        return $this->orderBy('ordering')->get($table_name, function($item, $model){
 
             $item['cats'] = self::stringToArray($item['cats']);
 

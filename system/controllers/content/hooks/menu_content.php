@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @property \modelContent $model
+ */
 class onContentMenuContent extends cmsAction {
 
     public function run($item) {
@@ -50,6 +52,10 @@ class onContentMenuContent extends cmsAction {
                     'items' => false
                 ];
 
+            case 'filters':
+
+                return $this->getMenuFiltersItems($item['menu_item_id']);
+
             default:
                 break;
         }
@@ -61,6 +67,52 @@ class onContentMenuContent extends cmsAction {
         }
 
         return $this->getMenuCategoriesItems($item['menu_item_id'], $ctype, $item['options']);
+    }
+
+    private function getMenuFiltersItems($menu_item_id) {
+
+        $current_ctype = cmsModel::getCachedResult('current_ctype');
+        $current_ctype_category = cmsModel::getCachedResult('current_ctype_category');
+
+        if (!$current_ctype) {
+            return false;
+        }
+
+        if(!$this->model->isFiltersTableExists($current_ctype['name'])){
+            return false;
+        }
+
+        $ctype_root = ((cmsConfig::get('ctype_default') && in_array($current_ctype['name'], cmsConfig::get('ctype_default'))) ? '' : $current_ctype['name']);
+
+        $cat_id = 1;
+        if ($current_ctype_category) {
+            $cat_id = $current_ctype_category['id'] ?: 1;
+        }
+
+        $filters = $this->model->getContentFilters($current_ctype['name']);
+
+        if (!$filters) {
+            return false;
+        }
+
+        $result = ['replace' => true, 'items' => []];
+
+        foreach ($filters as $filter) {
+
+            if ($filter['cats'] && !in_array($cat_id, $filter['cats'])) {
+                continue;
+            }
+
+            $result['items'][] = [
+                'id'           => 'filters_list' . $filter['id'] . '.' . $menu_item_id,
+                'parent_id'    => 0,
+                'title'        => $filter['title'],
+                'childs_count' => 0,
+                'url'          => href_to($ctype_root, $current_ctype_category['slug']??null, $filter['slug'])
+            ];
+        }
+
+        return $result;
     }
 
 }

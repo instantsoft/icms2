@@ -35,9 +35,11 @@ class actionAdminCtypesFiltersEnable extends cmsAction {
                     `seo_desc` varchar(256) DEFAULT NULL,
                     `seo_title` varchar(256) DEFAULT NULL,
                     `seo_h1` varchar(256) DEFAULT NULL,
+                    `ordering` int(11) DEFAULT NULL,
                     PRIMARY KEY (`id`),
                     KEY `slug` (`slug`),
-                    KEY `hash` (`hash`)
+                    KEY `hash` (`hash`),
+                    KEY `ordering` (`ordering`)
                 ) ENGINE={$this->cms_config->db_engine} DEFAULT CHARSET={$this->cms_config->db_charset};";
 
             $this->model_content->db->query($sql);
