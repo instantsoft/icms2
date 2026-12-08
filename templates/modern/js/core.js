@@ -32,6 +32,7 @@ icms.template = (function ($) {
         $(document).on('click', 'a.icms-action-confirm, .icms-action-confirm > a', function(){
             let confirm_text = $(this).data('confirm');
             if (confirm_text) {
+                confirm_text = confirm_text.replace(/\\n/g, '\n');
                 if(!confirm(confirm_text)){ return false; }
             }
         });

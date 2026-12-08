@@ -411,8 +411,9 @@ class actionContentItemView extends cmsAction {
         if (!$item['is_approved'] && !$item['is_draft'] && !$this->viewed_moderators && $is_owner){
             $tool_buttons['return'] = [
                 'title'   => LANG_MODERATION_RETURN,
-                'options' => ['class' => 'return', 'confirm' => LANG_CONTENT_RETURN_CONFIRM, 'icon' => 'undo'],
-                'url'     => href_to($ctype['name'], 'return', $item['id'])
+                'options' => ['class' => 'return', 'icon' => 'undo'],
+                'url'     => href_to($ctype['name'], 'return', $item['id']),
+                'data'    => ['confirm' => LANG_CONTENT_RETURN_CONFIRM]
             ];
         }
 

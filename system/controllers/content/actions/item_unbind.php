@@ -4,7 +4,9 @@ class actionContentItemUnbind extends cmsAction {
 
     public function run() {
 
-        $user = cmsUser::getInstance();
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return cmsCore::error404();
+        }
 
         $ctype_name       = $this->request->get('ctype_name', '');
         $child_ctype_name = $this->request->get('child_ctype_name', '');
@@ -55,8 +57,8 @@ class actionContentItemUnbind extends cmsAction {
 
             $is_allowed_to_unbind = $perm && (
                     ($perm == 'all') ||
-                    ($perm == 'own' && $child_item['user_id'] == $user->id)
-                    ) || $user->is_admin;
+                    ($perm == 'own' && $child_item['user_id'] == $this->cms_user->id)
+                    ) || $this->cms_user->is_admin;
 
             if (!$is_allowed_to_unbind) {
                 continue;
