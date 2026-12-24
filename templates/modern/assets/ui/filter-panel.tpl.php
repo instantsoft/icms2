@@ -9,11 +9,11 @@ $visible_depend = [];
 
 <div class="icms-filter-panel gui-panel my-3 <?php echo $css_prefix;?>-filter">
 
-    <button class="icms-filter-link__open btn btn-block btn-light text-left <?php if($filters || $is_expanded){ ?>d-none<?php } ?>">
+    <button class="icms-filter-link__open<?php if($filters || $is_expanded){ ?> d-none<?php } ?>">
         <?php html_svg_icon('solid', 'filter'); ?> <span><?php echo LANG_SHOW_FILTER; ?></span>
     </button>
 
-    <div class="icms-filter-container p-3 bg-light position-relative <?php if(!$filters && !$is_expanded){ ?>d-none<?php } ?>">
+    <div class="icms-filter-container <?php if(!$filters && !$is_expanded){ ?>d-none<?php } ?>">
         <button type="button" class="close position-absolute icms-filter-link__close" title="<?php echo LANG_CLOSE; ?>">
             <span>&times;</span>
         </button>

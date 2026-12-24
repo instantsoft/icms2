@@ -17,10 +17,10 @@
 
     <?php if ($log){ ?>
 
-        <div id="users_karma_log_list" class="striped-list my-3 my-md-4">
+        <div id="users_karma_log_list" class="icms-card-list my-3 my-md-4">
 
             <?php foreach($log as $entry){ ?>
-                <div class="item media mb-3 align-items-center">
+                <div class="item icms-card">
 
                     <?php if (!empty($fields['avatar']) && $fields['avatar']['is_in_list']){ ?>
                         <a href="<?php echo href_to_profile($entry['user']); ?>" class="icms-user-avatar mr-3 <?php if (!empty($entry['is_online'])){ ?>peer_online<?php } else { ?>peer_no_online<?php } ?>">
@@ -32,7 +32,7 @@
                         </a>
                     <?php } ?>
 
-                    <div class="media-body">
+                    <div class="icms-card__body">
                         <?php if (!empty($fields['nickname']) && $fields['nickname']['is_in_list']){ ?>
                             <h5 class="my-0">
                                 <a href="<?php echo href_to_profile($entry['user']); ?>">

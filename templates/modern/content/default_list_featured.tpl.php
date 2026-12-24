@@ -26,18 +26,17 @@ if( $ctype['options']['list_show_filter'] ) {
     </p>
 <?php return; } ?>
 
-<div class="content_list featured mb-n4 <?php echo $ctype['name']; ?>_list row">
+<div class="content_list featured <?php echo $ctype['name']; ?>_list">
 
     <?php $index = 0; ?>
 
     <?php foreach($items as $item){ ?>
         <?php
-            $class = $index === 0 ? 'col-md-6 col-lg-12' : ($index < 3 ? 'col-md-6' : 'col-lg-4');
             $title_tag = $index === 0 ? 'h3' : ($index < 3 ? 'h4' : 'h5');
         ?>
 
-        <div class="tile <?php echo $ctype['name']; ?>_list_item <?php echo $class; ?> mb-4">
-            <div class="icms-content-fields<?php if($index){ ?> d-flex flex-column h-100<?php } ?>">
+        <div class="tile <?php echo $ctype['name']; ?>_list_item featured-item">
+            <div class="icms-content-fields<?php if($index){ ?> d-flex flex-column<?php } ?>">
             <?php foreach($item['fields'] as $field){ ?>
 
                 <div class="field ft_<?php echo $field['type']; ?> f_<?php echo $field['name']; ?> <?php html($field['options']['wrap_style'].' '.$field['options']['wrap_style_list']); ?>">

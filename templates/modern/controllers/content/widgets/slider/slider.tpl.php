@@ -10,7 +10,7 @@
                 <li  class="<?php if (!$index) {?> active<?php } ?>" data-target="#<?php echo $slider_id; ?>" data-slide-to="<?php echo $index++; ?>"></li>
             <?php } ?>
         </ol>
-        <div class="carousel-inner">
+        <div class="carousel-inner rounded">
             <?php foreach($items as $id=>$item) { ?>
                 <?php
                     $is_private = $item['is_private'] && $hide_except_title && !$item['user']['is_friend'];

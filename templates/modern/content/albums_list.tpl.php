@@ -25,12 +25,12 @@ if( $ctype['options']['list_show_filter'] ) {
     </p>
 <?php return; } ?>
 
-<div class="content_list tiled <?php echo $ctype['name']; ?>_list row mt-3 mt-md-4">
+<div class="content_list tiled <?php echo $ctype['name']; ?>_list mt-3 mt-md-4">
 
     <?php foreach($items as $item){ ?>
 
         <?php
-            $image_paths = '';
+            $image_paths = [];
             if (!empty($item['cover_image']) && !empty($fields['cover_image']['is_in_list'])){
                 if (!empty($item['is_private_item'])) {
                     $image_paths = default_images('private', $ctype['photos_options']['preset_small']);
@@ -40,11 +40,13 @@ if( $ctype['options']['list_show_filter'] ) {
             }
         ?>
 
-        <div class="icms-photo-album <?php echo $ctype['name']; ?>_list_item col-md-6 col-lg-4">
-            <div class="icms-bg__cover icms-photo-album__cover position-relative embed-responsive embed-responsive-16by9"<?php if ($image_paths){ ?> style="background-image: url(<?php echo html_image_src($image_paths, $ctype['photos_options']['preset_small'], true); ?>);"<?php } ?>>
-
+        <div class="icms-photo-album <?php echo $ctype['name']; ?>_list_item">
+            <div class="icms-photo-album__cover">
+                <?php if ($image_paths) { ?>
+                    <img loading="lazy" class="img-fluid" src="<?php echo html_image_src($image_paths, $ctype['photos_options']['preset_small'], true); ?>" alt="<?php html($item['title']); ?>">
+                <?php } ?>
                 <?php if (!empty($this->menus['list_actions_menu'])){ ?>
-                    <div class="dropdown position-absolute text-white">
+                    <div class="dropdown position-absolute">
                         <button class="btn text-white" type="button" data-toggle="dropdown">
                             <?php html_svg_icon('solid', 'ellipsis-v'); ?>
                         </button>
@@ -64,42 +66,37 @@ if( $ctype['options']['list_show_filter'] ) {
                         / <span><?php echo LANG_PHOTOS_PUBLIC_ALBUM; ?></span>
                     <?php } ?>
                 </div>
-
-                <div class="icms-photo-album__header">
-                    <?php if (!empty($fields['title']['is_in_list'])) { ?>
-                        <div class="text-truncate">
-                            <?php if ($item['parent_id']){ ?>
-                                <?php html($item['parent_title']); ?> &rarr;
+                <?php unset($item['fields']['cover_image'], $item['fields']['is_public']); ?>
+            </div>
+            <div class="icms-photo-album__header">
+                <?php if (!empty($fields['title']['is_in_list'])) { ?>
+                    <h3 class="h5 text-truncate m-0">
+                        <?php if ($item['parent_id']){ ?>
+                            <?php html($item['parent_title']); ?> &rarr;
+                        <?php } ?>
+                        <?php if (!empty($item['is_private_item']) || empty($ctype['options']['item_on'])) { ?>
+                            <?php html($item['title']); ?>
+                            <?php if (!empty($item['is_private_item'])) { ?>
+                                <span class="is_private text-secondary" title="<?php html($item['private_item_hint']); ?>">
+                                    <?php html_svg_icon('solid', 'lock'); ?>
+                                </span>
                             <?php } ?>
-                            <?php if (!empty($item['is_private_item']) || empty($ctype['options']['item_on'])) { ?>
+                        <?php } else { ?>
+                            <a class="stretched-link" href="<?php echo href_to($ctype['name'], $item['slug'].'.html'); ?>" title="<?php html($item['title']); ?>">
                                 <?php html($item['title']); ?>
-                                <?php if (!empty($item['is_private_item'])) { ?>
-                                    <span class="is_private text-secondary" title="<?php html($item['private_item_hint']); ?>">
-                                        <?php html_svg_icon('solid', 'lock'); ?>
-                                    </span>
-                                <?php } ?>
-                            <?php } else { ?>
-                                <a class="stretched-link" href="<?php echo href_to($ctype['name'], $item['slug'].'.html'); ?>">
-                                    <?php html($item['title']); ?>
-                                </a>
-                                <?php if ($item['is_private']) { ?>
-                                    <span class="is_private text-secondary" title="<?php echo LANG_PRIVACY_HINT; ?>">
-                                        <?php html_svg_icon('solid', 'lock'); ?>
-                                    </span>
-                                <?php } ?>
+                            </a>
+                            <?php if ($item['is_private']) { ?>
+                                <span class="is_private text-secondary" title="<?php echo LANG_PRIVACY_HINT; ?>">
+                                    <?php html_svg_icon('solid', 'lock'); ?>
+                                </span>
                             <?php } ?>
-                        </div>
-                    <?php } ?>
-                    <?php if (!empty($item['fields']['content']['html'])) { ?>
-                        <div class="icms-photo-album__header-desc">
-                            <?php echo $item['fields']['content']['html']; ?>
-                        </div>
-                    <?php } ?>
-                </div>
-                <?php unset($item['fields']['cover_image'], $item['fields']['content'], $item['fields']['is_public'], $item['fields']['title']); ?>
+                        <?php } ?>
+                    </h3>
+                <?php } ?>
+                <?php unset($item['fields']['title']); ?>
             </div>
             <?php foreach($item['fields'] as $field){ ?>
-                <div class="my-2 field ft_<?php echo $field['type']; ?> f_<?php echo $field['name']; ?> <?php html($field['options']['wrap_style'].' '.$field['options']['wrap_style_list']); ?>">
+                <div class="field ft_<?php echo $field['type']; ?> f_<?php echo $field['name']; ?> <?php html($field['options']['wrap_style'].' '.$field['options']['wrap_style_list']); ?>">
                     <?php if ($field['label_pos'] !== 'none'){ ?>
                         <div class="title_<?php echo $field['label_pos']; ?>">
                             <?php echo string_replace_svg_icons($field['title']) . ($field['label_pos']=='left' ? ': ' : ''); ?>
@@ -112,7 +109,7 @@ if( $ctype['options']['list_show_filter'] ) {
             <?php } ?>
 
             <?php if (!empty($item['show_tags'])){ ?>
-                <div class="tags_bar my-2">
+                <div class="tags_bar">
                     <?php echo html_tags_bar($item['tags'], 'content-'.$ctype['name'], 'btn btn-outline-secondary btn-sm icms-btn-tag', ''); ?>
                 </div>
             <?php } ?>
@@ -137,8 +134,6 @@ if( $ctype['options']['list_show_filter'] ) {
             <?php } ?>
 
         </div>
-
     <?php } ?>
-
 </div>
 <?php echo html_pagebar($page, $perpage, $total, $page_url, $filter_query); ?>

@@ -1,31 +1,56 @@
 .icms-photo-album  {
-    margin-bottom: $grid-gutter-width;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    background-color: $card-bg;
+    border-radius: $card-border-radius;
+    border: $card-border-width solid $card-border-color;
+    display: flex;
+    flex-direction: column;
+    gap: $spacer;
+    transition: box-shadow .2s ease-out, transform .2s ease-out;
+    padding-bottom: $spacer;
+    > * {
+        padding: 0 $spacer*1.25;
+    }
+    &__cover {
+        height: 180px;
+        position: relative;
+        background-color: $gray-600;
+        padding: 0;
+        overflow: hidden;
+        > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            opacity: 0.85;
+            inset: 0;
+            display: block;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+    }
+    &:hover {
+        box-shadow: $box-shadow-sm;
+        transform: translateY(-4px);
+        .icms-photo-album__cover > img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+    }
     .icms-photo-album__note {
-        top: 0.5rem;
-        left: 0.5rem;
-        background-color: rgba(0,0,0,0.75);
+        top: $spacer*0.5;
+        left: $spacer*0.5;
+        background-color: rgba(0,0,0,0.6);
+        backdrop-filter: blur(4px);
     }
     .icms-photo-album__header {
-        color: $white;
-        box-sizing: border-box;
-        position: absolute;
-        bottom: 0;
-        width: 100%;
-        padding: $spacer*2 $spacer $spacer*0.75;
-        background: -moz-linear-gradient(top,  rgba(0,0,0,0) 0%, rgba(0,0,0,0.75) 100%);
-        background: -webkit-linear-gradient(top,  rgba(0,0,0,0) 0%,rgba(0,0,0,0.75) 100%);
-        background: linear-gradient(to bottom,  rgba(0,0,0,0) 0%,rgba(0,0,0,0.75) 100%);
         a {
             color: inherit;
         }
-        .icms-photo-album__header-desc {
-            max-height: 0;
-            transition: max-height 360ms ease;
-            overflow: hidden;
-        }
     }
-    &:hover .icms-photo-album__header-desc {
-        max-height: $font-size-base*$line-height-base*4;
+    .tags_bar {
+        z-index: 1;
     }
     .dropdown {
         top: 0;
@@ -33,20 +58,14 @@
     }
 }
 .icms-photo-album__info_bar {
-    margin-top: 0;
+    margin-top: auto;
     .slick-track {
         display: flex !important;
         align-items: center !important;
     }
-    .bar_item {
-        position: relative;
-        margin-right: $spacer;
-        &:last-child {
-            margin-right: 0;
-        }
-    }
 }
 .icms-photo-album__photo {
+    border-radius: $border-radius;
     > h3 {
         position: absolute;
         margin: 0;
@@ -55,6 +74,7 @@
         width: 100%;
         text-align: center;
         background: rgba($white, .4);
+        backdrop-filter: blur(4px);
         color: $white;
         margin-top: -20px;
         opacity: 0;
@@ -215,4 +235,8 @@
     &.next_item {
         right: -40px;
     }
+}
+.album-photos-wrap {
+    background-color: $white;
+    border-radius: $border-radius;
 }

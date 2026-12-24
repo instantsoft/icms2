@@ -14,7 +14,7 @@ class actionGroupsGroupEditStaff extends cmsAction {
         }
 
         $members = $this->model->getMembers($group['id']);
-        $staff   = $this->model->getMembers($group['id'], groups::ROLE_STAFF);
+        $staff   = $this->model->getMembers($group['id'], modelGroups::ROLE_STAFF);
 
         if ($this->request->isAjax()) {
             return $this->submit($group, $members, $staff);
@@ -66,7 +66,7 @@ class actionGroupsGroupEditStaff extends cmsAction {
             ]);
         }
 
-        $this->model->updateMembershipRole($group['id'], $member['id'], groups::ROLE_STAFF);
+        $this->model->updateMembershipRole($group['id'], $member['id'], modelGroups::ROLE_STAFF);
 
         $messenger = cmsCore::getController('messages');
 

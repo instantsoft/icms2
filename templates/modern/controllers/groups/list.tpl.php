@@ -21,16 +21,16 @@
     $pos_colors = ['text-muted', 'text-warning','text-info', 'text-secondary'];
 ?>
 
-<div class="groups-list content_list striped-list mt-3 mt-md-4">
+<div class="groups-list content_list icms-card-list mt-3 mt-md-4">
 
     <?php foreach($groups as $group){ ?>
 
-        <div class="item media mb-3 align-items-center">
+        <div class="item icms-card">
 
             <?php if ($dataset_name == 'rating') { ?>
                 <div class="position">
                     <?php $position = $index_first + $index; ?>
-                    <div class="position icms-svg-icon w-32 mr-2 text-center <?php echo isset($pos_colors[$position]) ? $pos_colors[$position] : $pos_colors[0]; ?>">
+                    <div class="position icms-svg-icon w-32 text-center <?php echo isset($pos_colors[$position]) ? $pos_colors[$position] : $pos_colors[0]; ?>">
                         <?php if (in_array($position, range(1, 3))){ ?>
                             <?php html_svg_icon('solid', 'medal', 32); ?>
                         <?php } else {  ?>
@@ -41,12 +41,12 @@
             <?php } ?>
 
             <?php if (!empty($fields['logo']) && $fields['logo']['is_in_list'] && $group['logo']){ ?>
-                <a class="icms-user-avatar d-flex mr-3" href="<?php echo href_to('groups', $group['slug']); ?>">
+                <a class="icms-user-avatar d-flex" href="<?php echo href_to('groups', $group['slug']); ?>">
                     <?php echo html_image($group['logo'], $fields['logo']['handler']->getOption('size_teaser'), $group['title']); ?>
                 </a>
             <?php } ?>
 
-            <div class="media-body">
+            <div class="icms-card__body text-truncate">
                 <?php if (!empty($fields['title']) && $fields['title']['is_in_list']){ ?>
                     <h5 class="my-0">
                         <a href="<?php echo href_to('groups', $group['slug']); ?>"><?php html($group['title']); ?></a>
@@ -75,7 +75,7 @@
                 <?php } ?>
             </div>
 
-            <div class="ml-3 actions text-muted d-none d-lg-block">
+            <div class="actions text-muted d-none d-lg-block">
 
                 <?php if (!$dataset_name || $dataset_name == 'popular') { ?>
 
@@ -92,7 +92,6 @@
                 <?php } ?>
 
             </div>
-
         </div>
 
         <?php $index++; ?>

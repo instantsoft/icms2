@@ -10,6 +10,7 @@
 .modal-body {
   background-color: $modal-content-bg;
   background-clip: padding-box;
+  border-radius: $border-radius;
 }
 .modal-content {
   background-color: transparent;
@@ -178,6 +179,11 @@
                 background-color: $nav-tabs-border-color;
             }
         }
+    }
+}
+.nav-tabs, .icms-navbar {
+    .nav-link {
+        color: $gray-700;
     }
 }
 .nav-link {
@@ -428,4 +434,19 @@ form {
 }
 .gap-5 {
     gap: $spacer*3 !important;
+}
+.nav-pills {
+    gap: $spacer;
+    .nav-link {
+        background-color: $white;
+        color: $gray-700;
+        border: 1px solid $gray-200;
+        transition: border-color .3s ease-out;
+        &:hover {
+            border-color: $gray-300;
+        }
+    }
+}
+.jumbotron {
+    border: $card-border-width solid $card-border-color;
 }

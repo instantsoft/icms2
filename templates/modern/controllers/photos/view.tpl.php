@@ -52,7 +52,7 @@
 
 <div id="album-photo-item" class="content_item row" data-item-delete-url="<?php if ($is_can_delete){ echo $this->href_to('delete'); } ?>" data-id="<?php echo $photo['id']; ?>" itemscope itemtype="http://schema.org/ImageObject">
     <div class="col-sm">
-        <div class="inside_wrap orientation_<?php echo $photo['orientation']; ?> text-center bg-light" id="fullscreen_cont">
+        <div class="inside_wrap orientation_<?php echo $photo['orientation']; ?> text-center bg-white rounded" id="fullscreen_cont">
             <div id="photo_container" class="d-inline-block position-relative overflow-hidden" <?php if($full_size_img){?>data-full-size-img="<?php echo $full_size_img; ?>"<?php } ?>>
                 <?php echo $this->renderChild('view_photo_container', [
                     'photos_url_params' => $photos_url_params,
@@ -128,7 +128,7 @@
         <?php } ?>
 
         <?php if ($photo['exif'] || $photo['camera']){ ?>
-            <div class="exif_wrap bg-light px-3 pt-3 pb-2">
+            <div class="exif_wrap bg-white rounded px-3 pt-3 pb-2 mb-3">
                 <?php if ($photo['camera']){ ?>
                     <a href="<?php html(href_to('photos', 'camera-'.urlencode($photo['camera']))); ?>">
                         <?php html_svg_icon('solid', 'camera-retro'); ?>
@@ -144,7 +144,7 @@
                 <?php } ?>
             </div>
         <?php } ?>
-        <dl class="photo_details bg-light border-top px-3 pb-3">
+        <dl class="photo_details bg-white rounded border-top px-3 pb-3">
             <?php foreach ($photo_details as $detail) { ?>
                 <div class="row mt-2">
                     <div class="col font-weight-bold"><?php echo $detail['name']; ?></div>
@@ -176,7 +176,7 @@
 <?php if($photos){ ?>
 <div id="related_photos_wrap" class="mt-lg-3 mb-2">
     <h5><?php echo $related_title; ?></h5>
-    <div class="album-photos-wrap d-flex flex-wrap m-n1" id="related_photos" data-delete-url="<?php echo href_to('photos', 'delete'); ?>">
+    <div class="album-photos-wrap d-flex flex-wrap p-1" id="related_photos" data-delete-url="<?php echo href_to('photos', 'delete'); ?>">
         <?php echo $this->renderChild('photos', [
             'photos'        => $photos,
             'is_owner'      => false,

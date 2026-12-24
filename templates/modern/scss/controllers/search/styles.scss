@@ -1,7 +1,10 @@
 #search_results_list {
-    .media-body {
+    .icms-card__body {
         em {
             color: $danger;
+        }
+        img {
+            border-radius: $border-radius;
         }
     }
 }

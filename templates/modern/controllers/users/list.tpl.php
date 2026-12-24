@@ -17,15 +17,15 @@
         $pos_colors = ['text-muted', 'text-warning','text-info', 'text-secondary'];
     ?>
 
-    <div id="users_profiles_list" class="content_list striped-list mt-3 mt-md-4">
+    <div id="users_profiles_list" class="content_list icms-card-list mt-3 mt-md-4">
 
         <?php foreach($profiles as $profile){ ?>
 
-            <div class="item media mb-3 mb-md-4 align-items-center <?php if (!empty($profile['item_css_class'])) { ?> <?php echo implode(' ', $profile['item_css_class']); ?><?php } ?>">
+            <div class="icms-card item <?php if (!empty($profile['item_css_class'])) { ?> <?php echo implode(' ', $profile['item_css_class']); ?><?php } ?>">
 
                 <?php if ($dataset_name == 'rating') { ?>
                     <?php $position = $index_first + $index; ?>
-                    <div class="position icms-svg-icon w-32 mr-2 text-center <?php echo isset($pos_colors[$position]) ? $pos_colors[$position] : $pos_colors[0]; ?>">
+                    <div class="position icms-svg-icon w-32 text-center <?php echo isset($pos_colors[$position]) ? $pos_colors[$position] : $pos_colors[0]; ?>">
                         <?php if (in_array($position, range(1, 3))){ ?>
                             <?php html_svg_icon('solid', 'medal', 32); ?>
                         <?php } else {  ?>
@@ -35,7 +35,7 @@
                 <?php } ?>
 
                 <?php if (!empty($fields['avatar']) && $fields['avatar']['is_in_list']){ ?>
-                    <a href="<?php echo href_to_profile($profile); ?>" class="icms-user-avatar mr-3 <?php if (!empty($profile['is_online'])){ ?>peer_online<?php } else { ?>peer_no_online<?php } ?>">
+                    <a href="<?php echo href_to_profile($profile); ?>" class="icms-user-avatar <?php if (!empty($profile['is_online'])){ ?>peer_online<?php } else { ?>peer_no_online<?php } ?>">
                     <?php if($profile['avatar']){ ?>
                         <?php echo html_avatar_image($profile['avatar'], $fields['avatar']['options']['size_teaser'], $profile['nickname']); ?>
                     <?php } else { ?>
@@ -44,7 +44,7 @@
                     </a>
                 <?php } ?>
 
-                <div class="media-body text-truncate">
+                <div class="icms-card__body text-truncate">
                     <?php if (!empty($fields['nickname']) && $fields['nickname']['is_in_list']){ ?>
                         <h5 class="my-0">
                             <a href="<?php echo href_to_profile($profile); ?>">
@@ -92,7 +92,7 @@
 
                 </div>
                 <?php if (!empty($profile['actions'])){ ?>
-                <div class="dropdown ml-2">
+                <div class="dropdown">
                     <button class="btn btn-dylan" type="button" data-toggle="dropdown">
                         <?php html_svg_icon('solid', 'ellipsis-v'); ?>
                     </button>

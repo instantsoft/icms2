@@ -4,6 +4,8 @@
  */
 class actionUsersProfileContent extends cmsAction {
 
+    use icms\traits\services\fieldsParseable;
+
     public $lock_explicit_call = true;
 
     public function run($profile, $ctype_name = false, $folder_id = false, $dataset = false){
@@ -174,7 +176,10 @@ class actionUsersProfileContent extends cmsAction {
             ]
         ]]);
 
-        $fields = $this->model_content->setTablePrefix('')->orderBy('ordering')->getContentFields('{users}', 0, true, ['avatar']);
+        $fields = $this->parseContentFields(
+            $this->model_content->setTablePrefix('')->getContentFields('{users}'),
+            $profile
+        );
 
         $filter_titles = $this->controller_content->getFilterTitles();
 
@@ -192,7 +197,12 @@ class actionUsersProfileContent extends cmsAction {
         cmsModel::cacheResult('current_user_profile', $profile);
         cmsModel::cacheResult('current_user_fields', $fields);
 
+        $meta_profile = $this->prepareItemSeo($profile, $fields, ['name' => 'users']);
+
+        $meta_profile['tab_title'] = $list_header_h1;
+
         return $this->cms_template->render('profile_content', [
+            'meta_profile'    => $meta_profile,
             'filter_titles'   => $filter_titles,
             'fields'          => $fields,
             'user'            => $this->cms_user,

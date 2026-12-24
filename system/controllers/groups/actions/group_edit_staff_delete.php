@@ -28,14 +28,14 @@ class actionGroupsGroupEditStaffDelete extends cmsAction {
 
         $membership = $this->model->getMembership($group['id'], $staff_id);
 
-        if (!$membership || $membership['role'] != groups::ROLE_STAFF) {
+        if (!$membership || $membership['role'] != modelGroups::ROLE_STAFF) {
 
             return $this->cms_template->renderJSON([
                 'error' => true
             ]);
         }
 
-        $this->model->updateMembershipRole($group['id'], $staff_id, groups::ROLE_MEMBER);
+        $this->model->updateMembershipRole($group['id'], $staff_id, modelGroups::ROLE_MEMBER);
 
         $messenger = cmsCore::getController('messages');
 

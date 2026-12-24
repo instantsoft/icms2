@@ -6,7 +6,7 @@ class actionGroupsGroupUnbind extends cmsAction {
 
     public function run($group, $ctype_name, $item_id) {
 
-        if ($group['access']['member_role'] != groups::ROLE_STAFF) {
+        if ($group['access']['member_role'] != modelGroups::ROLE_STAFF) {
             return cmsCore::error404();
         }
 

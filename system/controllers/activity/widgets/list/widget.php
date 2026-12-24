@@ -2,6 +2,8 @@
 
 class widgetActivityList extends cmsWidget {
 
+    public $insert_controller_css = true;
+
     public function run() {
 
         $show_avatars     = $this->getOption('show_avatars');

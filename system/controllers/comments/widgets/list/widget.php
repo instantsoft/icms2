@@ -17,6 +17,7 @@ class widgetCommentsList extends cmsWidget {
         $show_text    = $this->getOption('show_text', false);
         $offset       = $this->getOption('offset', 0);
         $limit        = $this->getOption('limit', 10);
+        $cut_text_num = $this->getOption('cut_text_num', 70);
 
         $model = cmsCore::getModel('comments');
 
@@ -49,6 +50,7 @@ class widgetCommentsList extends cmsWidget {
 
         return [
             'show_rating'  => $this->getOption('show_rating', false),
+            'cut_text_num' => (int) $cut_text_num,
             'show_avatars' => $show_avatars,
             'show_text'    => $show_text,
             'items'        => $items

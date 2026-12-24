@@ -16,7 +16,7 @@ class actionGroupsExpel extends cmsAction {
         }
 
         $membership = $this->model->getMembership($group['id'], $user_id);
-        if (!$membership || $membership['role'] == groups::ROLE_STAFF) {
+        if (!$membership || $membership['role'] == modelGroups::ROLE_STAFF) {
             return cmsCore::error404();
         }
 

@@ -10,38 +10,27 @@ icms.subscriptions = (function ($) {
 
         this.setSubscribe();
 
-        $('.subscriber').on('click', function () {
+        let list_wrap = document.getElementById('list-subscriptions');
 
-            self.active_link = this;
+        if (!list_wrap) {
+            return;
+        }
 
-            self.showLoader();
-
-            $.get($(this).attr('href'), $(this).data('target'), function(data){
-                self.setResult(data);
-            }, 'json');
-
-            return false;
-
-        });
-
-        $('.subscribe_wrap > .count-subscribers').on('click', function () {
-
-            if(+$(this).text() === 0){
-                return false;
+        const observer = new MutationObserver((mutationsList) => {
+            for (const mutation of mutationsList) {
+                if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+                    $(mutation.addedNodes).each(function() {
+                        let btn = $(this).find('.subscriber');
+                        self.initSubscribeBtn(btn);
+                    });
+                }
             }
-
-            var list_title = $(this).attr('title');
-
-            icms.modal.showSpinner();
-
-            $.get($(this).data('list_link'), {}, function(data){
-                icms.modal.showContent(list_title, data.html);
-            }, 'json');
-
-            return false;
-
         });
 
+        observer.observe(list_wrap, {
+            childList: true,
+            subtree: false
+        });
     };
 
     this.showLoader = function (){
@@ -82,34 +71,67 @@ icms.subscriptions = (function ($) {
 
     };
 
-    this.setSubscribe = function (link){
+    this.initSubscribeBtn = function (btn){
 
-        set = function (obj){
-            var show_btn_title = +$(obj).data('show_btn_title');
-            var is_subscribe = +$(obj).data('issubscribe');
-            if(show_btn_title === 1){
-                $('span', obj).html($(obj).data('text'+is_subscribe));
-            } else {
-                $(obj).attr('title', $(obj).data('text'+is_subscribe));
-                $(obj).tooltip('dispose'); $(obj).tooltip();
-            }
-            $(obj).attr('href', $(obj).data('link'+is_subscribe));
-            if(is_subscribe === 0){
-                $(obj).removeClass('unsubscribe btn-secondary').addClass('subscribe btn-primary');
-            } else {
-                $(obj).removeClass('subscribe btn-primary').addClass('unsubscribe btn-secondary');
-            }
-            $(obj).removeClass('is-busy');
-        };
+        let $btn = $(btn);
+        let is_subscribe = +$btn.data('issubscribe');
+        let text = $btn.data('text' + is_subscribe);
 
-        if(link){
-            set(link); return;
+        if (+$btn.data('show_btn_title') === 1) {
+            $('span', $btn).html(text);
+        } else {
+            $btn.attr('title', text).tooltip('dispose').tooltip();
         }
 
-        $('.subscriber').each(function(indx){
-            set(this);
+        $btn.attr('href', $btn.data('link' + is_subscribe))
+            .toggleClass('subscribe', !is_subscribe)
+            .toggleClass('btn-primary', !is_subscribe)
+            .toggleClass('unsubscribe', !!is_subscribe)
+            .toggleClass('btn-secondary', !!is_subscribe)
+            .removeClass('is-busy');
+
+        $btn.on('click', function () {
+
+            self.active_link = this;
+
+            self.showLoader();
+
+            $.get($(this).attr('href'), $(this).data('target'), function(data){
+                self.setResult(data);
+            }, 'json');
+
+            return false;
         });
 
+        $btn.closest('.subscribe_wrap').find('.count-subscribers').on('click', function () {
+
+            if(+$(this).text() === 0){
+                return false;
+            }
+
+            let list_title = $(this).attr('title');
+
+            icms.modal.showSpinner();
+
+            $.get($(this).data('list_link'), {}, function(data){
+                icms.modal.showContent(list_title, data.html);
+            }, 'json');
+
+            return false;
+        });
+
+    };
+
+    this.setSubscribe = function (link){
+
+        if(link) {
+            self.initSubscribeBtn(link);
+            return;
+        }
+
+        $('.subscriber').each(function(indx) {
+            self.initSubscribeBtn(this);
+        });
     };
 
     return this;

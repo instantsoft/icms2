@@ -31,7 +31,7 @@ if($ctype['options']['list_show_filter']) {
 
     <?php foreach($items as $item){ ?>
 
-        <div class="content_list_item <?php echo $ctype['name']; ?>_list_item clearfix">
+        <div class="content_list_item icms-card icms-card-column <?php echo $ctype['name']; ?>_list_item">
             <div class="icms-content-fields">
             <?php foreach($item['fields'] as $field){ ?>
                 <div class="field ft_<?php echo $field['type']; ?> f_<?php echo $field['name']; ?> <?php echo $field['options']['wrap_type']; ?>_field <?php html($field['options']['wrap_style'].' '.$field['options']['wrap_style_list']); ?>" <?php if($field['options']['wrap_width']){ ?> style="width: <?php echo $field['options']['wrap_width']; ?>;"<?php } ?>>
@@ -92,7 +92,7 @@ if($ctype['options']['list_show_filter']) {
             </div>
 
             <?php if (!empty($item['show_tags'])){ ?>
-                <div class="tags_bar mt-3">
+                <div class="tags_bar">
                     <?php echo html_tags_bar($item['tags'], 'content-'.$ctype['name'], 'btn btn-outline-secondary btn-sm icms-btn-tag', ''); ?>
                 </div>
             <?php } ?>

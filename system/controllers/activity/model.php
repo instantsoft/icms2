@@ -136,6 +136,7 @@ class modelActivity extends cmsModel {
 
         $this->joinUserNotDeleted()->
                 selectTranslatedField('t.description', 'activity_types')->
+                selectTranslatedField('t.title', 'activity_types', 'type_title')->
                 joinLeft('activity_types', 't', 't.id = i.type_id')->
                 joinSessionsOnline()->
                 useCache('activity.entries');

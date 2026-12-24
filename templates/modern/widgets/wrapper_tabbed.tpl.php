@@ -21,7 +21,7 @@
 
 ?>
 <div class="card mb-3 mb-md-4 <?php echo implode(' ', $wrap_class); ?>" id="<?php echo $widgets_id; ?>">
-    <div class="card-header h5 py-0 pl-0 d-flex align-items-center<?php if ($widget['class_title']) { ?> <?php echo $widget['class_title'];  } ?>">
+    <div class="card-header h6 d-flex align-items-center<?php if ($widget['class_title']) { ?> <?php echo $widget['class_title'];  } ?>">
         <ul class="nav nav-tabs border-0" id="<?php echo $widgets_id; ?>_tabs">
             <?php foreach($widgets as $index => $widget) { ?>
                 <li class="nav-item<?php if ($widget['class_title']) { ?> <?php echo $widget['class_title'];  } ?>">

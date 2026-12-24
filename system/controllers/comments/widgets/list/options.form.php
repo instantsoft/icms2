@@ -34,13 +34,19 @@ class formWidgetCommentsListOptions extends cmsForm {
                         'title'   => LANG_WD_COMMENTS_LIST_SHOW_AVATARS,
                         'default' => true
                     ]),
+                    new fieldCheckbox('options:show_rating', [
+                        'title'   => LANG_WD_COMMENTS_LIST_SHOW_RATING,
+                        'default' => false
+                    ]),
                     new fieldCheckbox('options:show_text', [
                         'title'   => LANG_WD_COMMENTS_LIST_SHOW_TEXT,
                         'default' => false
                     ]),
-                    new fieldCheckbox('options:show_rating', [
-                        'title'   => LANG_WD_COMMENTS_LIST_SHOW_RATING,
-                        'default' => false
+                    new fieldNumber('options:cut_text_num', [
+                        'title'   => LANG_WD_COMMENTS_LIST_CUT_TEXT,
+                        'hint'    => LANG_WD_COMMENTS_LIST_CUT_TEXT_HINT,
+                        'default' => 70,
+                        'visible_depend' => ['options:show_text' => ['show' => ['1']]]
                     ]),
                     new fieldNumber('options:offset', [
                         'title'   => LANG_LIST_OFFSET,

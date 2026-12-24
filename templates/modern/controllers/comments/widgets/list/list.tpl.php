@@ -8,7 +8,7 @@
 
             <div class="media-body">
 
-                <h4 class="d-inline-block h6 mb-2">
+                <h4 class="d-inline-block h6 mb-3">
                     <?php if ($show_avatars){ ?>
                         <span class="mr-2">
                             <?php if ($entry['user_id']) { ?>
@@ -25,7 +25,7 @@
                     <?php if ($entry['user_id']) { ?>
                         <a href="<?php echo $author_url; ?>" class="user"><?php echo $entry['user']['nickname']; ?></a>
                     <?php } else { ?>
-                        <span class="guest_name user"><?php echo $entry['author_name']; ?></span>
+                        <span class="guest_name user"><?php echo $entry['author_name'] ?? LANG_GUEST; ?></span>
                     <?php } ?>
                     <?php if ($entry['target_title']) { ?>
                         &rarr;
@@ -36,11 +36,11 @@
                 </h4>
 
                 <?php if ($show_text) { ?>
-                    <div class="icms-comment-html__widget text-break">
-                        <?php if (!empty($entry['disallow_clean_content'])) { ?>
+                    <div class="icms-comment-html__widget icms-comment-html text-break">
+                        <?php if (!$cut_text_num) { ?>
                             <?php echo $entry['content_html']; ?>
                         <?php } else { ?>
-                            <?php echo string_short($entry['content_html'], 70, '...', 'w'); ?>
+                            <?php echo string_short($entry['content_html'], $cut_text_num, '...', 'w'); ?>
                         <?php } ?>
                     </div>
                 <?php } ?>

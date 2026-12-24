@@ -14,7 +14,7 @@
     $photo_wrap_id = 'widget-photos-'.$widget->id;
 ?>
 
-<div class="album-photos-wrap d-flex flex-wrap m-n1" id="<?php echo $photo_wrap_id; ?>"<?php if ($is_owner) { ?> data-delete-url="<?php echo href_to('photos', 'delete'); ?>"<?php } ?>>
+<div class="album-photos-wrap d-flex flex-wrap p-1" id="<?php echo $photo_wrap_id; ?>"<?php if ($is_owner) { ?> data-delete-url="<?php echo href_to('photos', 'delete'); ?>"<?php } ?>>
     <?php echo $this->renderControllerChild('photos', 'photos', array(
         'photos'        => $photos,
         'is_owner'      => $is_owner,

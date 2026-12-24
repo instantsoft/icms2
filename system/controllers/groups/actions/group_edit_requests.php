@@ -8,11 +8,11 @@ class actionGroupsGroupEditRequests extends cmsAction {
 
     public function run($group) {
 
-        if ($group['join_policy'] == groups::JOIN_POLICY_FREE) {
+        if ($group['join_policy'] == modelGroups::JOIN_POLICY_FREE) {
             return cmsCore::error404();
         }
 
-        if ($group['access']['member_role'] != groups::ROLE_STAFF && !$this->cms_user->is_admin) {
+        if ($group['access']['member_role'] != modelGroups::ROLE_STAFF && !$this->cms_user->is_admin) {
             return cmsCore::error404();
         }
 

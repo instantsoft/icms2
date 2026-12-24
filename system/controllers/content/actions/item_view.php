@@ -485,19 +485,11 @@ class actionContentItemView extends cmsAction {
             if ($allow_delete){
                 if ($item['is_approved'] || $item['is_draft']){
 
-                    $back_url = str_replace($this->cms_config->host, '', $this->getBackURL());
-                    if($back_url == '/' ||
-                            strpos($back_url, '/upload') !== false ||
-                            strpos($back_url, '/add') !== false ||
-                            strpos($back_url, '/edit/') !== false){
-                        $back_url = '';
-                    }
-
                     if(!$delete_limit_reached){
                         $tool_buttons['delete'] = [
                             'title'   => sprintf(LANG_CONTENT_DELETE_ITEM, $ctype['labels']['create']),
                             'options' => ['class' => 'delete', 'icon' => 'minus-circle', 'confirm' => sprintf(LANG_CONTENT_DELETE_ITEM_CONFIRM, $ctype['labels']['create'])],
-                            'url'     => href_to($ctype['name'], 'delete', $item['id']).'?csrf_token='.cmsForm::getCSRFToken().'&back='.$back_url
+                            'url'     => href_to($ctype['name'], 'delete', $item['id']).'?csrf_token='.cmsForm::getCSRFToken()
                         ];
                     }
 

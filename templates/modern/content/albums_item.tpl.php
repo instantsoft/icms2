@@ -24,18 +24,6 @@
             <span class="mr-3"><?php echo $item['info_bar']['user']['html']; ?></span>
             <?php unset($item['info_bar']['user']); ?>
         <?php } ?>
-        <?php foreach($item['info_bar'] as $bar){ ?>
-            <div class="bar_item <?php echo !empty($bar['css']) ? $bar['css'] : ''; ?>" title="<?php html(!empty($bar['title']) ? $bar['title'] : ''); ?>">
-                <?php if (!empty($bar['icon'])){ ?>
-                    <?php html_svg_icon('solid', $bar['icon']); ?>
-                <?php } ?>
-                <?php if (!empty($bar['href'])){ ?>
-                    <a class="stretched-link" href="<?php echo $bar['href']; ?>"><?php echo $bar['html']; ?></a>
-                <?php } else { ?>
-                    <?php echo $bar['html']; ?>
-                <?php } ?>
-            </div>
-        <?php } ?>
         <?php if ($item['parent_id'] && !empty($ctype['is_in_groups'])){ ?>
             <div class="bar_item">
                 <a href="<?php echo rel_to_href($item['parent_url']); ?>">
@@ -44,6 +32,20 @@
                 </a>
             </div>
         <?php } ?>
+            <div class="ml-auto info_bar">
+            <?php foreach($item['info_bar'] as $bar){ ?>
+                <div class="bar_item <?php echo !empty($bar['css']) ? $bar['css'] : ''; ?>" title="<?php html(!empty($bar['title']) ? $bar['title'] : ''); ?>">
+                    <?php if (!empty($bar['icon'])){ ?>
+                        <?php html_svg_icon('solid', $bar['icon']); ?>
+                    <?php } ?>
+                    <?php if (!empty($bar['href'])){ ?>
+                        <a class="stretched-link" href="<?php echo $bar['href']; ?>"><?php echo $bar['html']; ?></a>
+                    <?php } else { ?>
+                        <?php echo $bar['html']; ?>
+                    <?php } ?>
+                </div>
+            <?php } ?>
+            </div>
     </div>
 <?php } ?>
 
@@ -58,7 +60,7 @@
 
 <div class="content_item <?php echo $ctype['name']; ?>_item clearfix my-3">
     <?php if($fields_fieldsets) { ?>
-        <div class="icms-content-fields">
+        <div class="icms-content-fields mb-3">
         <?php foreach ($fields_fieldsets as $fieldset_id => $fieldset) { ?>
 
             <?php $is_fields_group = !empty($ctype['options']['is_show_fields_group']) && $fieldset['title']; ?>

@@ -1,9 +1,7 @@
 <?php
     $this->addBreadcrumb(LANG_ACTIVITY);
 ?>
-<h1>
-    <?php $this->pageH1(); ?>
-</h1>
+<h1><?php $this->pageH1(); ?></h1>
 
 <?php if (count($datasets) > 1){
     $this->renderAsset('ui/datasets-panel', [

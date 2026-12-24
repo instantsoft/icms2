@@ -100,3 +100,12 @@ vars:
   2:
     name: label-margin-bottom
     value: .35rem
+  3:
+    name: nav-tabs-link-active-color
+    value: $primary
+  4:
+    name: nav-pills-border-radius
+    value: '$border-radius*1.75'
+  5:
+    name: jumbotron-bg
+    value: $white

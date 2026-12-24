@@ -6,10 +6,6 @@
  */
 class groups extends cmsFrontend {
 
-    const JOIN_POLICY_FREE = 0;
-    const JOIN_POLICY_PUBLIC = 1;
-    const JOIN_POLICY_PRIVATE = 2;
-
     const EDIT_POLICY_OWNER = 0;
     const EDIT_POLICY_STAFF = 1;
 
@@ -22,10 +18,6 @@ class groups extends cmsFrontend {
     const CTYPE_POLICY_OWNER = 2;
     const CTYPE_POLICY_GROUPS = 3;
     const CTYPE_POLICY_ROLES = 4;
-
-    const ROLE_NONE = 0;
-    const ROLE_MEMBER = 1;
-    const ROLE_STAFF = 2;
 
     protected $useOptions = true;
     public $useSeoOptions = true;
@@ -117,31 +109,31 @@ class groups extends cmsFrontend {
 
         $membership = $this->model->getMembership($group['id'], $this->cms_user->id);
 
-        $is_member = ($membership !== false);
-        $is_owner = ($this->cms_user->id == $group['owner_id']);
+        $is_member = $membership !== false;
+        $is_owner  = $this->cms_user->id == $group['owner_id'];
 
-        $access = array(
+        $access = [
             'is_moderator'  => $this->cms_user->is_admin,
             'is_can_edit'   => false,
             'is_can_join'   => false,
             'is_can_delete' => false,
             'is_owner'      => $is_owner,
             'is_member'     => $is_member,
-            'member_role'   => ($is_member ? $membership['role'] : groups::ROLE_NONE),
+            'member_role'   => ($is_member ? $membership['role'] : modelGroups::ROLE_NONE),
             'invite'        => $this->model->getInvite($group['id'], $this->cms_user->id),
-            'is_can_invite' => (($is_member && ($group['join_policy'] != groups::JOIN_POLICY_PRIVATE)) || $is_owner),
+            'is_can_invite' => (($is_member && ($group['join_policy'] != modelGroups::JOIN_POLICY_PRIVATE)) || $is_owner),
             'is_can_invite_users' => false,
-            'wall' => array(
+            'wall' => [
                 'add'    => false,
                 'reply'  => false,
                 'delete' => false
-            )
-        );
+            ]
+        ];
 
         if ($this->cms_user->is_admin || (
                 $access['is_member'] && (
                     ($group['wall_policy'] == groups::WALL_POLICY_MEMBERS) ||
-                    ($group['wall_policy'] == groups::WALL_POLICY_STAFF && $access['member_role']==groups::ROLE_STAFF) ||
+                    ($group['wall_policy'] == groups::WALL_POLICY_STAFF && $access['member_role'] == modelGroups::ROLE_STAFF) ||
                     $access['is_owner']
                 )
             )) {
@@ -150,7 +142,7 @@ class groups extends cmsFrontend {
         if ($this->cms_user->is_admin || (
                 $access['is_member'] && (
                     ($group['wall_reply_policy'] == groups::WALL_POLICY_MEMBERS) ||
-                    ($group['wall_reply_policy'] == groups::WALL_POLICY_STAFF && $access['member_role']==groups::ROLE_STAFF) ||
+                    ($group['wall_reply_policy'] == groups::WALL_POLICY_STAFF && $access['member_role'] == modelGroups::ROLE_STAFF) ||
                     $access['is_owner']
                 )
             )) {
@@ -160,7 +152,7 @@ class groups extends cmsFrontend {
             $access['wall']['delete'] = true;
         }
 
-        if ($access['member_role'] == groups::ROLE_STAFF) {
+        if ($access['member_role'] == modelGroups::ROLE_STAFF) {
             $access['is_can_invite'] = (bool)$group['is_approved'];
         }
 
@@ -172,7 +164,7 @@ class groups extends cmsFrontend {
             $access['is_can_edit'] = true;
 
         } else if (cmsUser::isAllowed('groups', 'edit', 'own')) {
-            if (($access['member_role'] == groups::ROLE_STAFF && $group['edit_policy'] == groups::EDIT_POLICY_STAFF) ||
+            if (($access['member_role'] == modelGroups::ROLE_STAFF && $group['edit_policy'] == groups::EDIT_POLICY_STAFF) ||
                     $access['is_owner'] || cmsUser::isAllowed('groups', 'edit', 'all')){
 
                 $access['is_can_edit'] = (bool)$group['is_approved'];
@@ -180,7 +172,7 @@ class groups extends cmsFrontend {
             }
         }
 
-        if ($this->cms_user->id && !$access['is_member'] && ($group['join_policy'] == groups::JOIN_POLICY_FREE || $access['invite'])){
+        if ($this->cms_user->id && !$access['is_member'] && ($group['join_policy'] == modelGroups::JOIN_POLICY_FREE || $access['invite'])){
             $access['is_can_join'] = (bool)$group['is_approved'];
         }
 
@@ -273,14 +265,14 @@ class groups extends cmsFrontend {
         // настройки группы
         $fieldset_id = $form->addFieldset(LANG_OPTIONS, 'group_options');
 
-        $form->addField($fieldset_id, new fieldList('join_policy', array(
+        $form->addField($fieldset_id, new fieldList('join_policy', [
             'title' => LANG_GROUPS_GROUP_JOIN_POLICY,
-            'items' => array(
-                groups::JOIN_POLICY_FREE => LANG_GROUPS_GROUP_PUBLIC,
-                groups::JOIN_POLICY_PUBLIC => LANG_GROUPS_GROUP_PRIVATE_SOFT,
-                groups::JOIN_POLICY_PRIVATE => LANG_GROUPS_GROUP_PRIVATE_HARD,
-            )
-        )));
+            'items' => [
+                modelGroups::JOIN_POLICY_FREE => LANG_GROUPS_GROUP_PUBLIC,
+                modelGroups::JOIN_POLICY_PUBLIC => LANG_GROUPS_GROUP_PRIVATE_SOFT,
+                modelGroups::JOIN_POLICY_PRIVATE => LANG_GROUPS_GROUP_PRIVATE_HARD
+            ]
+        ]));
         if(!empty($group['roles'])){
             $form->addField($fieldset_id, new fieldList('join_roles', [
                 'title'              => LANG_GROUPS_JOIN_ROLES,
@@ -288,13 +280,13 @@ class groups extends cmsFrontend {
                 'is_chosen_multiple' => true
             ]));
         }
-        $form->addField($fieldset_id, new fieldList('is_closed', array(
+        $form->addField($fieldset_id, new fieldList('is_closed', [
             'title' => LANG_GROUPS_GROUP_IS_CLOSED,
-            'items' => array(
+            'items' => [
                 0 => LANG_GROUPS_GROUP_OPENED,
-                1 => LANG_GROUPS_GROUP_CLOSED,
-            )
-        )));
+                1 => LANG_GROUPS_GROUP_CLOSED
+            ]
+        ]));
         $form->addField($fieldset_id, new fieldList('edit_policy', array(
             'title' => LANG_GROUPS_GROUP_EDIT_POLICY,
             'items' => array(
@@ -533,7 +525,7 @@ class groups extends cmsFrontend {
             $content_model->disablePrivacyFilter();
 
         }
-        if($group['access']['member_role'] == groups::ROLE_STAFF){
+        if($group['access']['member_role'] == modelGroups::ROLE_STAFF){
 
             $content_model->disablePrivacyFilter();
 
@@ -706,7 +698,7 @@ class groups extends cmsFrontend {
             );
         }
 
-        if ($group['join_policy'] != groups::JOIN_POLICY_FREE && ($group['access']['member_role'] == groups::ROLE_STAFF || $this->cms_user->is_admin)){
+        if ($group['join_policy'] != modelGroups::JOIN_POLICY_FREE && ($group['access']['member_role'] == modelGroups::ROLE_STAFF || $this->cms_user->is_admin)){
 
             $users_model = cmsCore::getModel('users');
 
@@ -786,7 +778,7 @@ class groups extends cmsFrontend {
                 'url'     => href_to('groups', $group['slug'], 'join'),
                 'data'    => ['confirm' => LANG_GROUPS_JOIN . '?']
             ];
-        } elseif ($this->cms_user->is_logged && !$group['access']['is_member'] && $group['join_policy'] != groups::JOIN_POLICY_FREE) {
+        } elseif ($this->cms_user->is_logged && !$group['access']['is_member'] && $group['join_policy'] != modelGroups::JOIN_POLICY_FREE) {
             $tool_buttons['groups_enter'] = [
                 'title'   => LANG_GROUPS_ENTER,
                 'options' => ['class' => 'invites', 'icon' => 'sign-in-alt'],
@@ -858,7 +850,7 @@ class groups extends cmsFrontend {
 
         // только администраторам
         if($group['content_policy'][$ctype_name] == self::CTYPE_POLICY_STAFF){
-            return $group['access']['member_role'] == self::ROLE_STAFF;
+            return $group['access']['member_role'] == modelGroups::ROLE_STAFF;
         }
 
         // только владельцам группы

@@ -17,7 +17,7 @@
 
 ?>
 
-<div class="album-photos-wrap my-n1" id="<?php echo $photo_wrap_id; ?>"<?php if ($is_owner) { ?> data-delete-url="<?php echo href_to('photos', 'delete'); ?>"<?php } ?>>
+<div class="album-photos-wrap py-1" id="<?php echo $photo_wrap_id; ?>"<?php if ($is_owner) { ?> data-delete-url="<?php echo href_to('photos', 'delete'); ?>"<?php } ?>>
     <?php echo $this->renderControllerChild('photos', 'photos', array(
         'photos'        => $photos,
         'is_owner'      => $is_owner,

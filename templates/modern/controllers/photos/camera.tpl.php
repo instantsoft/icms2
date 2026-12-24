@@ -23,7 +23,7 @@ $this->addBreadcrumb($page_title);
     </div>
 <?php } ?>
 
-<div class="album-photos-wrap d-flex flex-wrap m-n1" id="album-photos-list"<?php if ($is_owner) { ?> data-delete-url="<?php echo $this->href_to('delete'); ?>"<?php } ?>>
+<div class="album-photos-wrap d-flex flex-wrap p-1" id="album-photos-list"<?php if ($is_owner) { ?> data-delete-url="<?php echo $this->href_to('delete'); ?>"<?php } ?>>
     <?php echo $this->renderChild('photos', [
         'photos'       => $photos,
         'is_owner'     => $is_owner,

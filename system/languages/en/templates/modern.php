@@ -67,7 +67,7 @@ define('LANG_MODERN_C_LIGHT', 'Light color');
 define('LANG_MODERN_C_DARK', 'Dark color');
 define('LANG_MODERN_WIDGETS_SQUARE', 'Transparent №2');
 define('LANG_MODERN_WIDGETS_TRANSPARENT', 'Transparent №1');
-define('LANG_MODERN_WIDGETS_COMPACT', 'Compact');
+define('LANG_MODERN_WIDGETS_COMPACT', 'Transparent Compact');
 define('LANG_MODERN_LOGO', 'Upload your base logo');
 define('LANG_MODERN_RASTR_HINT', 'In Bitmap');
 define('LANG_MODERN_LOGO_SVG', 'Or paste the base SVG logo');

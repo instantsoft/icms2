@@ -49,30 +49,19 @@
         ]);
     }
 ?>
-<?php if(empty($hide_h1)){ ob_start(); ?>
-<a class="avatar icms-user-avatar d-none d-lg-flex mr-3 <?php if (!empty($profile['is_online'])){ ?>peer_online<?php } else { ?>peer_no_online<?php } ?>" href="<?php echo href_to_profile($profile); ?>">
-    <?php if($profile['avatar']){ ?>
-        <?php echo html_avatar_image($profile['avatar'], $fields['avatar']['options']['size_teaser'], $profile['nickname']); ?>
-    <?php } else { ?>
-        <?php echo html_avatar_image_empty($profile['nickname'], 'avatar__inlist'); ?>
-    <?php } ?>
-</a>
-<h1 class="d-flex align-items-center h2">
-    <span>
-        <a href="<?php echo href_to_profile($profile); ?>" class="text-muted">
-            <?php html($profile['nickname']); ?>
-        </a>
-        <span class="d-none d-lg-inline-block"> &middot; <?php echo $list_header_h1; ?></span>
-    </span>
-    <?php if (!empty($ctype['rss_link'])) { ?>
-        <sup>
-            <a class="inline_rss_icon d-none d-lg-inline-block" href="<?php echo $ctype['rss_link']; ?>" title="RSS">
-                <?php html_svg_icon('solid', 'rss'); ?>
-            </a>
-        </sup>
-    <?php } ?>
-</h1>
-<?php $this->addToBlock('before_body', ob_get_clean().($toolbar_html ? html_each($toolbar_html) : ''), true); } ?>
+<?php if(empty($hide_h1)) { ?>
+
+    <?php $this->renderChild('profile_header', ['profile' => $profile, 'meta_profile' => $meta_profile, 'is_can_view' => false, 'fields' => $fields]); ?>
+
+    <div class="d-flex mt-3 mt-lg-4">
+        <h2 class="m-0"><?php echo $list_header_h1; ?></h2>
+        <?php if ($toolbar_html) { ?>
+            <div class="ml-auto"><?php echo html_each($toolbar_html); ?></div>
+        <?php } ?>
+    </div>
+
+<?php } ?>
+
 <?php if (!empty($datasets) || $folders){ ?>
 <div class="row align-content-end">
     <?php if (!empty($datasets)){ ?>
@@ -118,7 +107,7 @@
 
 <?php $hooks_html = cmsEventsManager::hookAll("content_{$ctype['name']}_items_html", ['user_view', $ctype, $profile, (!empty($current_folder) ? $current_folder : [])]); ?>
 <?php if ($hooks_html) { ?>
-    <div class="sub_items_list">
+    <div class="sub_items_list mt-3 mt-lg-4">
         <?php echo html_each($hooks_html); ?>
     </div>
 <?php } ?>

@@ -16,7 +16,7 @@ class actionGroupsGroupEnter extends cmsAction {
             return cmsCore::error404();
         }
 
-        if ($group['access']['is_member'] || $group['join_policy'] == groups::JOIN_POLICY_FREE) {
+        if ($group['access']['is_member'] || $group['join_policy'] == modelGroups::JOIN_POLICY_FREE) {
             return $this->redirectToAction($group['slug']);
         }
 
@@ -40,7 +40,7 @@ class actionGroupsGroupEnter extends cmsAction {
 
         $messenger = cmsCore::getController('messages');
 
-        $staff = $this->model->getMembers($group['id'], groups::ROLE_STAFF);
+        $staff = $this->model->getMembers($group['id'], modelGroups::ROLE_STAFF);
 
         foreach ($staff as $user) {
 

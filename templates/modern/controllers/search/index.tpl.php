@@ -62,10 +62,10 @@
     <?php echo $search_data['html']; ?>
 <?php } else { ?>
 
-    <div id="search_results_list" class="mb-3 mb-md-4">
+    <div id="search_results_list" class="mb-3 mb-md-4 icms-card-list">
         <?php foreach($search_data['items'] as $item){ ?>
-            <div class="item media mb-3 mb-md-4 mb-lg-5">
-                <div class="media-body">
+            <div class="item icms-card">
+                <div class="icms-card__body">
                     <h3 class="mt-0">
                         <a href="<?php echo $item['url']; ?>" target="_blank">
                             <?php echo $item['title']; ?>

@@ -71,8 +71,7 @@
         &__content {
             > .name {
                 &:not(.name_with_status) {
-                    display: flex;
-                    align-items: center;
+                    align-self: center;
                 }
             }
         }

@@ -17,7 +17,7 @@ class actionGroupsGroupMembers extends cmsAction {
                 $users_controller->model->filterEqual('mr.role_id', $role_id);
             }
             if ($role_id == -1) {
-                $users_controller->model->filterEqual('m.role', groups::ROLE_STAFF);
+                $users_controller->model->filterEqual('m.role', modelGroups::ROLE_STAFF);
             }
         }
 
@@ -48,7 +48,7 @@ class actionGroupsGroupMembers extends cmsAction {
                 'class'   => 'ajax-modal',
                 'href'    => href_to('groups', 'set_staff', [$group['id'], '{id}']),
                 'handler' => function ($user) use ($group) {
-                    return ($group['access']['is_owner'] || $this->cms_user->is_admin) && $user['member_role'] != groups::ROLE_STAFF;
+                    return ($group['access']['is_owner'] || $this->cms_user->is_admin) && $user['member_role'] != modelGroups::ROLE_STAFF;
                 }
             ],
             [
@@ -56,7 +56,7 @@ class actionGroupsGroupMembers extends cmsAction {
                 'class'   => 'ajax-modal',
                 'href'    => href_to('groups', 'remove_staff', [$group['id'], '{id}']),
                 'handler' => function ($user) use ($group) {
-                    return ($group['access']['is_owner'] || $this->cms_user->is_admin) && $user['member_role'] == groups::ROLE_STAFF && $user['id'] != $group['owner_id'];
+                    return ($group['access']['is_owner'] || $this->cms_user->is_admin) && $user['member_role'] == modelGroups::ROLE_STAFF && $user['id'] != $group['owner_id'];
                 }
             ],
             [
@@ -64,7 +64,7 @@ class actionGroupsGroupMembers extends cmsAction {
                 'class'   => 'ajax-modal',
                 'href'    => href_to('groups', 'expel', [$group['id'], '{id}']),
                 'handler' => function ($user) use ($group) {
-                    return ($group['access']['is_owner'] || $this->cms_user->is_admin) && $user['member_role'] != groups::ROLE_STAFF;
+                    return ($group['access']['is_owner'] || $this->cms_user->is_admin) && $user['member_role'] != modelGroups::ROLE_STAFF;
                 }
             ]
         ]);

@@ -6,7 +6,7 @@
 ?>
 <div class="icms-widget__content_list content_list">
     <?php foreach($items as $item) { ?>
-        <div class="content_list_item <?php echo $ctype['name']; ?>_list_item clearfix">
+        <div class="content_list_item icms-card icms-card-column <?php echo $ctype['name']; ?>_list_item">
             <div class="icms-content-fields">
             <?php foreach($item['fields'] as $field){ ?>
                 <div class="field ft_<?php echo $field['type']; ?> f_<?php echo $field['name']; ?> <?php echo $field['options']['wrap_type']; ?>_field" <?php if($field['options']['wrap_width']){ ?> style="width: <?php echo $field['options']['wrap_width']; ?>;"<?php } ?>>
@@ -50,7 +50,7 @@
             </div>
 
             <?php if (!empty($item['info_bar'])){ ?>
-                <div class="info_bar mt-2 p-0 bg-transparent border-0">
+                <div class="info_bar">
                     <?php foreach($item['info_bar'] as $bar){ ?>
                         <div class="mr-2 bar_item <?php echo !empty($bar['css']) ? $bar['css'] : ''; ?>" title="<?php html(!empty($bar['title']) ? $bar['title'] : ''); ?>">
                             <?php if (!empty($bar['icon'])){ ?>

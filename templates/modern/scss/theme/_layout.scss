@@ -4,7 +4,9 @@
     text-shadow: none;
 }
 .icms-page-body {
-
+    h1 {
+        margin-bottom: $spacer*1.75;
+    }
 }
 .icms-header {
     &__top {

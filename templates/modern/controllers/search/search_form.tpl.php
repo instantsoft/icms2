@@ -1,5 +1,5 @@
-<div class="my-3 my-md-4 bg-light p-3 rounded border border-light shadow">
-    <form action="<?php echo href_to('search'); ?>" method="get" id="icms-search-form">
+<div class="my-3 my-md-4 icms-card shadow">
+    <form action="<?php echo href_to('search'); ?>" method="get" id="icms-search-form" class="w-100">
         <div class="form-group input-group input-group-lg">
             <?php echo html_input('search', 'q', $query, ['placeholder' => LANG_SEARCH_QUERY_INPUT, 'class' => 'w-50']); ?>
             <div class="input-group-append">

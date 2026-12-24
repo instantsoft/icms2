@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light justify-content-start mb-3 mb-md-4">
+<nav class="navbar navbar-expand-lg navbar-light bg-white rounded border justify-content-start mb-3 mb-md-4">
     <button class="navbar-toggler align-items-center" type="button" data-toggle="collapse" data-target="#photo_filter_nav">
         <span class="navbar-toggler-icon"></span>
     </button>

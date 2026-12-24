@@ -111,10 +111,13 @@ class onContentFulltextSearch extends cmsAction {
                     'name' => $sources_name
                 ];
 
+                $title = $item['title'];
+                $item['title'] = strip_tags($item['title']);
+
                 return array_merge($item, [
                     'url'      => href_to($sources_name, $item['slug'] . '.html'),
                     'ctype'    => $_ctypes[$sources_name],
-                    'title'    => $item['title'],
+                    'title'    => $title,
                     'fields'   => $fields,
                     'date_pub' => $item['date_pub'],
                     'image'    => !empty($images_field[$sources_name]) ? $images_field[$sources_name]['handler']->setItem($item)->parseTeaser($item[$images_field[$sources_name]['name']]) : ''

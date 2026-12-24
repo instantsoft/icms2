@@ -20,7 +20,7 @@ class actionGroupsAcceptRequest extends cmsAction {
 
         $group['access'] = $this->getGroupAccess($group);
 
-        if ($group['access']['member_role'] != groups::ROLE_STAFF && !$this->cms_user->is_admin) {
+        if ($group['access']['member_role'] != modelGroups::ROLE_STAFF && !$this->cms_user->is_admin) {
             return $this->successRequest(false);
         }
 

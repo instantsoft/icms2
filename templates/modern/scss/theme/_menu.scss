@@ -19,17 +19,6 @@
 }
 .mobile-menu-wrapper {
     @include media-breakpoint-down(lg) {
-        &__info_bar {
-            &:not(.transparent) {
-                background-color: $gray-100;
-            }
-            border-top: 1px solid $gray-200;
-            margin-top: $spacer;
-            .info_bar {
-                border-top: none;
-                margin-top: 0;
-            }
-        }
         &__tab {
             border-bottom: $nav-tabs-border-width solid $nav-tabs-border-color;
             .nav-tabs {
