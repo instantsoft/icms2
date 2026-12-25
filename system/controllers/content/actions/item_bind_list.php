@@ -9,9 +9,10 @@ class actionContentItemBindList extends cmsAction {
         $ctype_name       = $this->request->get('ctype_name', '');
         $child_ctype_name = $this->request->get('child_ctype_name', '');
         $item_id          = $this->request->get('id', 0);
+        $cat_id           = $this->request->get('cat_id', 0);
         $authors          = $this->request->get('authors', '');
         $field            = $this->request->get('field', '');
-        $text             = $this->request->get('text', '');
+        $text             = strip_tags($this->request->get('text', ''));
         $mode             = $this->request->get('mode', 'childs');
         $selected_ids     = $this->request->get('selected', '');
         $input_action     = $this->request->get('input_action', 'bind');
@@ -25,7 +26,9 @@ class actionContentItemBindList extends cmsAction {
         }
 
         $ctype = $this->model->getContentTypeByName($ctype_name);
-        if (!$ctype) { return cmsCore::error404(); }
+        if (!$ctype) {
+            return cmsCore::error404();
+        }
 
         // дочерний контроллер
         $target_controller = 'content';
@@ -33,9 +36,9 @@ class actionContentItemBindList extends cmsAction {
         $child_ctype = $this->model->getContentTypeByName($child_ctype_name);
         // если нет, проверяем по контроллеру
         if (!$child_ctype) {
-            if (cmsCore::isControllerExists($child_ctype) && cmsController::enabled($child_ctype)) {
+            if (cmsCore::isControllerExists($child_ctype_name) && cmsController::enabled($child_ctype_name)) {
 
-                if ($mode != 'parents') {
+                if ($mode !== 'parents') {
                     return cmsCore::error404();
                 }
 
@@ -51,25 +54,27 @@ class actionContentItemBindList extends cmsAction {
         }
 
         $relation = $this->model->getContentRelationByTypes($ctype['id'], $child_ctype['id'], $target_controller);
-        if (!$relation) { return cmsCore::error404(); }
-
-        $is_allowed_to_add    = cmsUser::isAllowed($child_ctype_name, 'add_to_parent');
-        $is_allowed_to_bind   = $input_action == 'select' || cmsUser::isAllowed($child_ctype_name, 'bind_to_parent');
-        $is_allowed_to_unbind = cmsUser::isAllowed($child_ctype_name, 'bind_off_parent');
-
-        if ($mode != 'unbind' && (!$is_allowed_to_add && !$is_allowed_to_bind)) {
+        if (!$relation) {
             return cmsCore::error404();
         }
 
-        if ($mode == 'unbind' && !$is_allowed_to_unbind) {
+        $is_allowed_to_add    = cmsUser::isAllowed($child_ctype_name, 'add_to_parent');
+        $is_allowed_to_bind   = $input_action === 'select' || cmsUser::isAllowed($child_ctype_name, 'bind_to_parent');
+        $is_allowed_to_unbind = cmsUser::isAllowed($child_ctype_name, 'bind_off_parent');
+
+        if ($mode !== 'unbind' && (!$is_allowed_to_add && !$is_allowed_to_bind)) {
+            return cmsCore::error404();
+        }
+
+        if ($mode === 'unbind' && !$is_allowed_to_unbind) {
             return cmsCore::error404();
         }
 
         if ($text) {
 
-            if ($mode == 'childs' || $mode == 'unbind') {
+            if ($mode === 'childs' || $mode === 'unbind') {
 
-                if ($relation['target_controller'] != 'content') {
+                if ($relation['target_controller'] !== 'content') {
                     $this->model->setTablePrefix('');
                 }
 
@@ -77,7 +82,7 @@ class actionContentItemBindList extends cmsAction {
 
                 $this->model->setTablePrefix(cmsModel::DEFAULT_TABLE_PREFIX);
 
-            } else if ($mode == 'parents') {
+            } else if ($mode === 'parents') {
 
                 $fields = $this->model->getContentFields($ctype_name);
             }
@@ -96,7 +101,7 @@ class actionContentItemBindList extends cmsAction {
                 }
             }
 
-            if (!in_array($field, $filter_fields)) {
+            if (!in_array($field, $filter_fields, true)) {
                 return cmsCore::error404();
             }
 
@@ -124,13 +129,38 @@ class actionContentItemBindList extends cmsAction {
             }
         }
 
-        if ($mode == 'childs') {
+        if ($cat_id) {
 
-            if ($perm == 'own_to_own' || $perm == 'own_to_all' || $authors == 'own') {
+            if (in_array($mode, ['childs', 'unbind']) && $target_controller === 'content') {
+
+                $category = $this->model_content->getCategory($child_ctype['name'], $cat_id);
+
+                if (!$category) {
+                    return cmsCore::error404();
+                }
+
+                $this->model->filterCategory($child_ctype['name'], $category, !empty($child_ctype['is_cats_recursive']), !empty($child_ctype['options']['is_cats_multi']));
+            }
+
+            if (in_array($mode, ['parents'])) {
+
+                $category = $this->model_content->getCategory($ctype['name'], $cat_id);
+
+                if (!$category) {
+                    return cmsCore::error404();
+                }
+
+                $this->model->filterCategory($ctype['name'], $category, $ctype['is_cats_recursive'], !empty($ctype['options']['is_cats_multi']));
+            }
+        }
+
+        if ($mode === 'childs') {
+
+            if ($perm === 'own_to_own' || $perm === 'own_to_all' || $authors === 'own') {
                 $this->model->filterEqual('user_id', $this->cms_user->id);
             }
 
-            if ($perm == 'other_to_own' || $perm == 'other_to_other' || $perm == 'other_to_all') {
+            if ($perm === 'other_to_own' || $perm === 'other_to_other' || $perm === 'other_to_all') {
                 $this->model->filterNotEqual('user_id', $this->cms_user->id);
             }
 
@@ -148,13 +178,13 @@ class actionContentItemBindList extends cmsAction {
             $items = $this->model->getContentItems($child_ctype_name);
         }
 
-        if ($mode == 'parents') {
+        if ($mode === 'parents') {
 
-            if (in_array($perm, ['own_to_own', 'all_to_own', 'other_to_own']) || $authors == 'own') {
+            if (in_array($perm, ['own_to_own', 'all_to_own', 'other_to_own'], true) || $authors === 'own') {
                 $this->model->filterEqual('user_id', $this->cms_user->id);
             }
 
-            if (in_array($perm, ['own_to_other', 'all_to_other', 'other_to_other'])) {
+            if (in_array($perm, ['own_to_other', 'all_to_other', 'other_to_other'], true)) {
                 $this->model->filterNotEqual('user_id', $this->cms_user->id);
             }
 
@@ -172,11 +202,11 @@ class actionContentItemBindList extends cmsAction {
             $items = $this->model->getContentItems($ctype_name);
         }
 
-        if ($mode == 'unbind') {
+        if ($mode === 'unbind') {
 
             $unbind_perm = cmsUser::getPermissionValue($child_ctype_name, 'bind_off_parent');
 
-            if ($unbind_perm == 'own' || $authors == 'own') {
+            if ($unbind_perm === 'own' || $authors === 'own') {
                 $this->model->filterEqual('user_id', $this->cms_user->id);
             }
 

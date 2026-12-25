@@ -27,12 +27,7 @@ class formAdminUsersGroup extends cmsForm {
                             ['required'],
                             ['max_length', 32]
                         ]
-                    ])
-                ]
-            ],
-            [
-                'type' => 'fieldset',
-                'childs' => [
+                    ]),
                     new fieldCheckbox('is_public', [
                         'title' => LANG_CP_USER_GROUP_IS_PUBLIC
                     ]),

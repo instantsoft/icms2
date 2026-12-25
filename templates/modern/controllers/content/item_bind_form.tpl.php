@@ -1,6 +1,9 @@
 <div id="content_bind_form" data-filter-url="<?php html($filter_url); ?>" data-mode="<?php html($mode); ?>">
     <div class="input-group find">
         <?php echo html_select('item-find-field', $filter_fields, '', ['id'=>'item-find-field']); ?>
+        <?php if($cats) { ?>
+            <?php echo html_select('item-find-cat', $cats, '', ['id'=>'item-find-cat']); ?>
+        <?php } ?>
         <?php echo html_input('text', 'item-find-input', '', ['id'=>'item-find-input', 'placeholder' => LANG_CONTENT_BIND_ITEM_FIND_HINT]); ?>
     </div>
     <ul class="nav nav-pills pills-menu my-3">

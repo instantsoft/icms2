@@ -8,20 +8,19 @@ icms.contentBind = (function ($) {
     $form = $('#content_bind_form');
     mode = $form.data('mode');
 
-    if (mode == 'childs' || mode == 'unbind'){
+    if (mode === 'childs' || mode === 'unbind'){
         initModal();
     }
 
     this.start = function(options){
 
-        if (mode != 'childs' && mode != 'unbind'){
+        if (mode !== 'childs' && mode !== 'unbind'){
             icms.modal.openAjax(options.url, {}, function(){
                 initModal(options);
             }, options.modal_title);
         }
 
         return false;
-
     };
 
     function initModal(options){
@@ -29,6 +28,7 @@ icms.contentBind = (function ($) {
         $form = $('#content_bind_form');
 
         var $input = $form.find('#item-find-input');
+        var $cat = $form.find('#item-find-cat');
         var $field = $form.find('#item-find-field');
         var $button = $form.find('.find .button');
         var $submitButton = $form.find('.buttons .button-submit');
@@ -37,6 +37,10 @@ icms.contentBind = (function ($) {
         values = {}, valuesCount = 0;
         mode = $form.data('mode');
         authors = $form.find('.pills-menu a.active').data('mode');
+
+        $cat.on('change', function(e){
+            findItems();
+        });
 
         $input.keyup(function(e){
             if (e.keyCode == 13){
@@ -84,12 +88,14 @@ icms.contentBind = (function ($) {
             $form.find('.pills-menu .active').addClass('is-busy');
 
             var text = $input.val();
+            var text = $input.val();
 
             text = text ? text.trim() : '';
 
             var query = {
                 field: $field.val(),
                 authors: authors,
+                cat_id: $cat.val(),
                 text: text,
                 mode: mode
             };
