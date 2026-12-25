@@ -17,6 +17,7 @@ class onUsersWallPermissions extends cmsAction {
         return [
             'add'    => cmsUser::isAllowed('users', 'wall_add') && $this->cms_user->isPrivacyAllowed($profile, 'users_profile_wall') && !$profile['is_locked'] && !$profile['is_deleted'],
             'reply'  => cmsUser::isAllowed('users', 'wall_add') && $this->cms_user->isPrivacyAllowed($profile, 'users_profile_wall_reply') && !$profile['is_locked'] && !$profile['is_deleted'],
+            'view'  => $this->cms_user->isPrivacyAllowed($profile, 'users_profile_view') && !$profile['is_locked'] && !$profile['is_deleted'],
             'delete_handler' => function($entry) use($profile) {
 
                 $is_wall_delete = false;

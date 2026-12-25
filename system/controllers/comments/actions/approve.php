@@ -19,6 +19,13 @@ class actionCommentsApprove extends cmsAction {
             ]);
         }
 
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return $this->cms_template->renderJSON([
+                'error'   => true,
+                'message' => sprintf(LANG_REQUEST_PARAMS_ERROR, 'csrf_token')
+            ]);
+        }
+
         $comment = $this->model->getComment($comment_id);
         if (!$comment || $comment['is_approved']) {
             return $this->cms_template->renderJSON([
@@ -54,7 +61,7 @@ class actionCommentsApprove extends cmsAction {
 
         $this->model->resetFilters();
 
-        cmsCore::getModel($comment['target_controller'])->updateCommentsCount($comment['target_subject'], $comment['target_id'], $comments_count);
+        $this->callIfExists('model:' . $comment['target_controller'])->updateCommentsCount($comment['target_subject'], $comment['target_id'], $comments_count);
 
         $parent_comment = $comment['parent_id'] ? $this->model->getComment($comment['parent_id']) : false;
 

@@ -1746,7 +1746,7 @@ class modelContent extends cmsModel {
 
         $item = $this->getContentItem($ctype['name'], $id);
 
-        if (!$item) {
+        if (!$item || $item['is_deleted'] || $item['is_pub'] < 1 || !$item['is_approved']) {
             return false;
         }
 

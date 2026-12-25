@@ -2,49 +2,53 @@
 
 class actionCommentsRefresh extends cmsAction {
 
-    public $request_params = array(
-        'tc' => array(
+    public $request_params = [
+        'tc' => [
             'default' => '',
-            'rules'   => array(
-                array('required'),
-                array('sysname'),
-                array('max_length', 32)
-            )
-        ),
-        'ts' => array(
+            'rules'   => [
+                ['required'],
+                ['sysname'],
+                ['max_length', 32]
+            ]
+        ],
+        'ts' => [
             'default' => '',
-            'rules'   => array(
-                array('required'),
-                array('sysname'),
-                array('max_length', 32)
-            )
-        ),
-        'ti' => array(
+            'rules'   => [
+                ['required'],
+                ['sysname'],
+                ['max_length', 32]
+            ]
+        ],
+        'ti' => [
             'default' => 0,
-            'rules'   => array(
-                array('required'),
-                array('digits')
-            )
-        ),
-        'tud' => array(
+            'rules'   => [
+                ['required'],
+                ['digits']
+            ]
+        ],
+        'tud' => [
             'default' => 0,
-            'rules'   => array(
-                array('digits')
-            )
-        ),
-        'timestamp' => array(
+            'rules'   => [
+                ['digits']
+            ]
+        ],
+        'timestamp' => [
             'default' => 0,
-            'rules'   => array(
-                array('required'),
-                array('digits')
-            )
-        )
-    );
+            'rules'   => [
+                ['required'],
+                ['digits']
+            ]
+        ]
+    ];
 
-    public function run(){
+    public function run() {
 
-        if (!$this->request->isAjax()){ cmsCore::error404(); }
-        if (!$this->cms_user->is_logged) { cmsCore::error404(); }
+        if (!$this->request->isAjax()) {
+            return cmsCore::error404();
+        }
+        if (!$this->cms_user->is_logged) {
+            return cmsCore::error404();
+        }
 
         $timestamp         = $this->request->get('timestamp');
         $target_controller = $this->request->get('tc');
@@ -54,14 +58,18 @@ class actionCommentsRefresh extends cmsAction {
 
         // Проверяем наличие контроллера и модели
         if (!(cmsCore::isControllerExists($target_controller) &&
-                    cmsCore::isModelExists($target_controller) &&
-                    cmsController::enabled($target_controller))){
+                cmsCore::isModelExists($target_controller) &&
+                cmsController::enabled($target_controller))) {
             return $this->cms_template->renderJSON([
-                'error' => false, 'total' => 0, 'exists' => 0
+                'error'  => false, 'total'  => 0, 'exists' => 0
             ]);
         }
 
         $comments_per_request = 5;
+
+        if (!cmsUser::isAllowed('comments', 'view_all')) {
+            $this->model->filterPrivacy();
+        }
 
         $this->model->
                 filterEqual('target_controller', $target_controller)->
@@ -74,9 +82,9 @@ class actionCommentsRefresh extends cmsAction {
 
         $total_count = $this->model->getCommentsCount();
 
-        if (!$total_count){
+        if (!$total_count) {
             return $this->cms_template->renderJSON([
-                'error' => false, 'total' => 0, 'exists' => 0
+                'error'  => false, 'total'  => 0, 'exists' => 0
             ]);
         }
 
@@ -87,7 +95,7 @@ class actionCommentsRefresh extends cmsAction {
 
         // получаем опции, если есть
         $target_options = [];
-        if(method_exists($target_model, 'getCommentsOptions')){
+        if (method_exists($target_model, 'getCommentsOptions')) {
             $target_options = $target_model->getCommentsOptions($target_subject);
         }
 
@@ -95,31 +103,30 @@ class actionCommentsRefresh extends cmsAction {
 
         $template_name = !empty($target_options['template']) ? $target_options['template'] : $this->comment_template;
 
-        foreach($comments as $comment){
-            $comments_collection[] = array(
+        foreach ($comments as $comment) {
+            $comments_collection[] = [
                 'id'        => $comment['id'],
                 'parent_id' => $comment['parent_id'],
                 'level'     => $comment['level'],
                 'timestamp' => strtotime($comment['date_pub']),
-                'html'      => $this->cms_template->render($template_name, array(
-                    'comments'       => array($comment),
+                'html'      => $this->cms_template->render($template_name, [
+                    'comments'       => [$comment],
                     'target_user_id' => $target_user_id,
                     'user'           => $this->cms_user,
                     'is_levels'      => true,
                     'is_controls'    => true,
                     'is_show_target' => false
-                ), new cmsRequest(array(), cmsRequest::CTX_INTERNAL))
-            );
+                ], new cmsRequest([], cmsRequest::CTX_INTERNAL))
+            ];
         }
 
         // Формируем и возвращаем результат
         return $this->cms_template->renderJSON([
-            'error' => false,
-            'total' => $total_count,
-            'exists' => $total_count > $comments_per_request ? $total_count - $comments_per_request : 0,
+            'error'    => false,
+            'total'    => $total_count,
+            'exists'   => $total_count > $comments_per_request ? $total_count - $comments_per_request : 0,
             'comments' => $comments_collection
         ]);
-
     }
 
 }

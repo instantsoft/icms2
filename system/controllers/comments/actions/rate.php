@@ -7,7 +7,11 @@ class actionCommentsRate extends cmsAction {
     public function run() {
 
         if (!$this->request->isAjax()) {
-            cmsCore::error404();
+            return cmsCore::error404();
+        }
+
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return $this->cms_template->renderJSON(['error' => true]);
         }
 
         $comment_id = $this->request->get('comment_id', 0);
@@ -48,7 +52,7 @@ class actionCommentsRate extends cmsAction {
             $this->model_users->updateUserRating($comment['user_id'], $score);
         }
 
-        list($comment, $score) = cmsEventsManager::hook('comments_rate_after', [$comment, $score]);
+        [$comment, $score] = cmsEventsManager::hook('comments_rate_after', [$comment, $score]);
 
         return $this->cms_template->renderJSON(['error' => !$success]);
     }

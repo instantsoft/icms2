@@ -2,7 +2,7 @@
 
 namespace icms\controllers\content\traits;
 
-use cmsUser;
+use cmsUser, cmsEventsManager;
 
 /**
  * Трейт проверок доступа к контенту

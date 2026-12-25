@@ -90,7 +90,7 @@ class groups extends cmsFrontend {
         $this->current_params = $this->cms_core->uri_params;
         $this->current_params[0] = $group;
 
-        if ($group['is_closed'] && !$group['access']['is_member'] && !$this->cms_user->is_admin &&
+        if (!$group['access']['is_can_view'] &&
                 (empty($this->cms_core->uri_params[0]) || !in_array($this->cms_core->uri_params[0], ['join', 'enter']))) {
             $this->current_params[1] = true;
             return 'group';
@@ -109,14 +109,16 @@ class groups extends cmsFrontend {
 
         $membership = $this->model->getMembership($group['id'], $this->cms_user->id);
 
-        $is_member = $membership !== false;
-        $is_owner  = $this->cms_user->id == $group['owner_id'];
+        $is_member   = $membership !== false;
+        $is_owner    = $this->cms_user->id == $group['owner_id'];
+        $is_can_view = !$group['is_closed'] || $is_member || $this->cms_user->is_admin;
 
         $access = [
             'is_moderator'  => $this->cms_user->is_admin,
             'is_can_edit'   => false,
             'is_can_join'   => false,
             'is_can_delete' => false,
+            'is_can_view'   => $is_can_view,
             'is_owner'      => $is_owner,
             'is_member'     => $is_member,
             'member_role'   => ($is_member ? $membership['role'] : modelGroups::ROLE_NONE),
@@ -126,7 +128,8 @@ class groups extends cmsFrontend {
             'wall' => [
                 'add'    => false,
                 'reply'  => false,
-                'delete' => false
+                'delete' => false,
+                'view'   => $is_can_view
             ]
         ];
 
@@ -181,7 +184,6 @@ class groups extends cmsFrontend {
         }
 
         return cmsEventsManager::hook('group_item_access', $access);
-
     }
 
     public function getGroupsFields() {

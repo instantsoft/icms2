@@ -35,7 +35,7 @@ if(!empty($group['fields']['cover']['is_in_item']) && !empty($group['cover'])) {
                             <?php } ?>
                         </span>
                         <?php if ($group['is_closed']) { ?>
-                            <span class="is_closed text-muted ml-2" title="<?php html(LANG_GROUP_IS_CLOSED_ICON); ?>">
+                            <span class="is_closed text-muted ml-2" data-toggle="tooltip" data-placement="top" title="<?php html(LANG_GROUP_IS_CLOSED_ICON); ?>">
                                 <?php html_svg_icon('solid', 'lock'); ?>
                             </span>
                         <?php } ?>

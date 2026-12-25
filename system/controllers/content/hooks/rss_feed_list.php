@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @property \modelContent $model
+ */
 class onContentRssFeedList extends cmsAction {
 
     public $disallow_event_db_register = true;
@@ -27,10 +29,12 @@ class onContentRssFeedList extends cmsAction {
             $this->model->filterEqual('user_id', $user_id);
         }
 
+        $this->model->enableHiddenParentsFilter();
+
         $this->model->limit($feed['limit']);
 
-        list ($feed, $category, $author, $this->model) = cmsEventsManager::hook('content_list_rss_filter', [$feed, $category, $author, $this->model]);
-        list ($feed, $category, $author, $this->model) = cmsEventsManager::hook("content_{$feed['ctype_name']}_list_rss_filter", [$feed, $category, $author, $this->model]);
+        [$feed, $category, $author, $this->model] = cmsEventsManager::hook('content_list_rss_filter', [$feed, $category, $author, $this->model]);
+        [$feed, $category, $author, $this->model] = cmsEventsManager::hook("content_{$feed['ctype_name']}_list_rss_filter", [$feed, $category, $author, $this->model]);
 
         $feed['items'] = $this->model->getContentItems($feed['ctype_name'], function ($item, $model, $ctype_name) {
 

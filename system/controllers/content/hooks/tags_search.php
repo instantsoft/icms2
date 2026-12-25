@@ -17,6 +17,8 @@ class onContentTagsSearch extends cmsAction {
                 join('tags_bind', 't', "t.target_id = i.id AND t.target_subject = '{$ctype['name']}' AND t.target_controller = 'content'")->
                 filterEqual('t.tag_id', $tag['id']);
 
+        $this->model->enableHiddenParentsFilter();
+
         return $this->setListContext('search')->renderItemsList($ctype, $page_url);
     }
 

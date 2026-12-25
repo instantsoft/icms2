@@ -26,7 +26,7 @@ class actionWallGetReplies extends cmsAction {
 
         $permissions = $controller->runHook('wall_permissions', [$entry['profile_type'], $entry['profile_id']]);
 
-        if (!$permissions || !is_array($permissions)) {
+        if (!$permissions || !is_array($permissions) || empty($permissions['view'])) {
             return $this->cms_template->renderJSON([
                 'error'   => true,
                 'message' => LANG_ERROR

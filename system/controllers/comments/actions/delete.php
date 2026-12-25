@@ -11,6 +11,13 @@ class actionCommentsDelete extends cmsAction {
             return cmsCore::error404();
         }
 
+        if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
+            return $this->cms_template->renderJSON([
+                'error'   => true,
+                'message' => sprintf(LANG_REQUEST_PARAMS_ERROR, 'csrf_token')
+            ]);
+        }
+
         $comment = $this->model->getComment($this->request->get('id', 0));
 
         if (!$comment) {

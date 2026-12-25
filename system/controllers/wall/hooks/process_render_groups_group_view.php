@@ -4,9 +4,9 @@ class onWallProcessRenderGroupsGroupView extends cmsAction {
 
     public function run($_data) {
 
-        list($tpl_file, $data, $request) = $_data;
+        [$tpl_file, $data, $request] = $_data;
 
-        if (empty($data['options']['is_wall'])) {
+        if (empty($data['options']['is_wall']) || !empty($data['display_closed'])) {
             return $_data;
         }
 

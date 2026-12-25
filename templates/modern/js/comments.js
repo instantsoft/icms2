@@ -293,6 +293,7 @@ icms.comments = (function ($) {
         var form = $('#comments_add_form form');
 
         var form_data = {
+            csrf_token: icms.forms.getCsrfToken(),
             timestamp: this.target.timestamp,
             tc: this.target.tc,
             ts: this.target.ts,
@@ -333,7 +334,6 @@ icms.comments = (function ($) {
         }, 'json');
 
         return false;
-
     };
 
     this.append = function(comment){
@@ -447,7 +447,7 @@ icms.comments = (function ($) {
 
     this.approve = function (id){
 
-        $.post(this.urls.approve, {id: id}, function(result){
+        $.post(this.urls.approve, {id: id, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             if (result == null || typeof(result) === 'undefined' || result.error){
                 self.error(result.message);
@@ -490,7 +490,7 @@ icms.comments = (function ($) {
             if (!confirm(LANG_COMMENT_DELETE_CONFIRM.replace('%s', username))){return false;}
         }
 
-        $.post(this.urls.delete, {id: id, reason: reason}, function(result){
+        $.post(this.urls.delete, {id: id, reason: reason, csrf_token: icms.forms.getCsrfToken()}, function(result){
 
             if (result == null || typeof(result) === 'undefined' || result.error){
                 self.error(result.message);
@@ -533,6 +533,7 @@ icms.comments = (function ($) {
         var form = $('#comments_add_form form');
 
         var form_data = {
+            csrf_token: icms.forms.getCsrfToken(),
             tc: $('input[name=tc]', form).val(),
             ts: $('input[name=ts]', form).val(),
             ti: $('input[name=ti]', form).val(),
@@ -600,6 +601,7 @@ icms.comments = (function ($) {
         var id = $(link).data('id');
 
         var data = {
+            csrf_token: icms.forms.getCsrfToken(),
             comment_id: id,
             score: score
         };

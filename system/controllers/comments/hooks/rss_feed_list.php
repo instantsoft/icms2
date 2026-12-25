@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @property \modelComments $model
+ */
 class onCommentsRssFeedList extends cmsAction {
 
     public $disallow_event_db_register = true;
@@ -50,6 +52,8 @@ class onCommentsRssFeedList extends cmsAction {
                 }
             }
         }
+
+        $this->model->filterPrivacy();
 
         $comments = $this->model->getComments() ?: [];
 

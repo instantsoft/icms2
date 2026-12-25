@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @property \modelGroups $model
+ */
 class actionGroupsGroupEdit extends cmsAction {
 
     public $lock_explicit_call = true;

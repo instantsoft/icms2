@@ -26,8 +26,10 @@ class onContentSitemapUrls extends cmsAction {
                 return $urls;
             }
 
-            list($ctype, $this->model) = cmsEventsManager::hook('content_list_sitemap_filter', [$ctype, $this->model]);
-            list($ctype, $this->model) = cmsEventsManager::hook("content_{$ctype['name']}_list_sitemap_filter", [$ctype, $this->model]);
+            [$ctype, $this->model] = cmsEventsManager::hook('content_list_sitemap_filter', [$ctype, $this->model]);
+            [$ctype, $this->model] = cmsEventsManager::hook("content_{$ctype['name']}_list_sitemap_filter", [$ctype, $this->model]);
+
+            $this->model->enableHiddenParentsFilter();
 
             $items = $this->model->limit(false)->getContentItemsForSitemap($ctype['name']);
 

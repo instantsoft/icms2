@@ -352,7 +352,9 @@ class actionCommentsSubmit extends cmsAction {
 
             $this->model->resetFilters();
 
-            $target_model->updateCommentsCount($this->target_subject, $this->target_id, $comments_count);
+            if (method_exists($target_model, 'updateCommentsCount')) {
+                $target_model->updateCommentsCount($this->target_subject, $this->target_id, $comments_count);
+            }
 
             $parent_comment = $comment['parent_id'] ? $this->model->getComment($comment['parent_id']) : false;
 

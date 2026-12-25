@@ -456,6 +456,10 @@ class modelComments extends cmsModel {
         // Получаем модель целевого контроллера
         $target_model = cmsCore::getModel($target_controller);
 
+        if (!method_exists($target_model, 'getTargetItemInfo')) {
+            return false;
+        }
+
         // Получаем URL и заголовок комментируемой страницы
         $target_info = $target_model->getTargetItemInfo($target_subject, $target_id);
 
@@ -479,6 +483,10 @@ class modelComments extends cmsModel {
 
         // Получаем модель целевого контроллера
         $target_model = cmsCore::getModel($target_controller);
+
+        if (!method_exists($target_model, 'getTargetItemInfo')) {
+            return false;
+        }
 
         // Получаем URL и заголовок комментируемой страницы
         $target_info = $target_model->getTargetItemInfo($target_subject, $target_id);
