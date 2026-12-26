@@ -433,14 +433,14 @@ class cmsDatabase {
      */
     public function escape($string) {
 
-        if(is_array($string)){
+        if (is_array($string)) {
             foreach ($string as $key => $value) {
                 $string[$key] = $this->escape($value);
             }
             return $string;
         }
 
-        return $this->mysqli->real_escape_string($string);
+        return $this->mysqli->real_escape_string((string) $string);
     }
 
     /**

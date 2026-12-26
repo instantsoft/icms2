@@ -770,173 +770,392 @@ class cmsModel {
         return $this;
     }
 
-    public function filterNotNull($field){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
-        $this->filter($field.' IS NOT NULL');
-        return $this;
-    }
-
-    public function filterIsNull($field){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
-        $this->filter($field.' IS NULL');
-        return $this;
-    }
-
-    public function filterEqual($field, $value, $binary = false){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
-        if (is_null($value)){
-            $this->filter($field.' IS NULL');
-        } else {
-            $value = $this->db->escape($value);
-            $this->filter(($binary ? ' BINARY ' : '')."$field = '$value'");
-        }
-        return $this;
-    }
-
-    public function filterFunc($field, $value, $sign='='){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
-        $this->filter("$field {$sign} $value");
-        return $this;
-    }
-
-    public function filterNotEqual($field, $value){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
-        if (is_null($value)){
-            $this->filter($field.' IS NOT NULL');
-        } else {
-            $value = $this->db->escape($value);
-            $this->filter("$field <> '$value'");
-        }
-        return $this;
-    }
-
     /**
-     * Фильтр "поле > значение"
+     * Добавляет фильтр для выборки записей, у которых указанное поле не содержит NULL
      *
      * @param string $field Имя поля
-     * @param mixed $value Значение
+     *
      * @return $this
      */
-    public function filterGt($field, $value) {
+    public function filterNotNull(string $field) {
+
         if (strpos($field, '.') === false) {
             $field = 'i.' . $field;
         }
-        $value = $this->db->escape($value);
-        $this->filter("$field > '$value'");
-        return $this;
+
+        return $this->filter($field . ' IS NOT NULL');
     }
 
     /**
-     * Фильтр "поле < значение"
+     * Добавляет фильтр для выборки записей, у которых указанное поле содержит NULL
      *
      * @param string $field Имя поля
-     * @param mixed $value Значение
+     *
      * @return $this
      */
-    public function filterLt($field, $value) {
+    public function filterIsNull(string $field) {
+
         if (strpos($field, '.') === false) {
             $field = 'i.' . $field;
         }
-        $value = $this->db->escape($value);
-        $this->filter("$field < '$value'");
-        return $this;
+
+        return $this->filter($field . ' IS NULL');
     }
 
     /**
-     * Фильтр "поле >= значение"
+     * Добавляет фильтр для выборки записей с точным совпадением значения поля
+     * Если значение равно NULL, используется проверка IS NULL
      *
-     * @param string $field Имя поля
-     * @param mixed $value Значение
+     * @param string $field  Имя поля
+     * @param mixed  $value Значение для сравнения
+     * @param bool   $binary Выполнять побайтовое сравнение с учётом регистра
+     *
      * @return $this
      */
-    public function filterGtEqual($field, $value) {
+    public function filterEqual(string $field, $value, $binary = false) {
+
         if (strpos($field, '.') === false) {
             $field = 'i.' . $field;
         }
+
+        if (is_null($value)) {
+            return $this->filter($field . ' IS NULL');
+        }
+
         $value = $this->db->escape($value);
-        $this->filter("$field >= '$value'");
-        return $this;
+
+        return $this->filter(($binary ? 'BINARY ' : '') . "$field = '{$value}'");
     }
 
     /**
-     * Фильтр "поле <= значение"
+     * Добавляет фильтр с использованием SQL-выражения и указанного оператора сравнения
      *
      * @param string $field Имя поля
-     * @param mixed $value Значение
+     * @param string $value SQL-выражение для сравнения
+     * @param string $sign  Оператор сравнения (по умолчанию '=')
+     *
      * @return $this
      */
-    public function filterLtEqual($field, $value) {
+    public function filterFunc(string $field, string $value, string $sign = '=') {
+
         if (strpos($field, '.') === false) {
             $field = 'i.' . $field;
         }
-        $value = $this->db->escape($value);
-        $this->filter("$field <= '$value'");
-        return $this;
+
+        return $this->filter("$field {$sign} $value");
     }
 
-    public function filterLike($field, $value){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
+    /**
+     * Добавляет фильтр для выборки записей, значение указанного поля которых
+     * не равно заданному значению
+     *
+     * Если значение равно NULL, используется проверка IS NOT NULL
+     *
+     * @param string $field Имя поля
+     * @param mixed  $value Значение для сравнения
+     *
+     * @return $this
+     */
+    public function filterNotEqual(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
+        if (is_null($value)) {
+            return $this->filter($field . ' IS NOT NULL');
+        }
+
         $value = $this->db->escape($value);
-        $this->filter("$field LIKE '$value'");
-        return $this;
+
+        return $this->filter("$field <> '$value'");
     }
 
-    public function filterNotLike($field, $value){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
+    /**
+     * Добавляет фильтр для выборки записей, значение указанного поля которых
+     * больше заданного значения
+     *
+     * @param string $field Имя поля
+     * @param mixed  $value Значение для сравнения
+     *
+     * @return $this
+     */
+    public function filterGt(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
         $value = $this->db->escape($value);
-        $this->filter("$field NOT LIKE '$value'");
-        return $this;
+
+        return $this->filter("$field > '$value'");
     }
 
-    public function filterBetween($field, $start, $end){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
+    /**
+     * Добавляет фильтр для выборки записей, значение указанного поля которых
+     * меньше заданного значения
+     *
+     * @param string $field Имя поля
+     * @param mixed  $value Значение для сравнения
+     *
+     * @return $this
+     */
+    public function filterLt(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
+        $value = $this->db->escape($value);
+
+        return $this->filter("$field < '$value'");
+    }
+
+    /**
+     * Добавляет фильтр для выборки записей, значение указанного поля которых
+     * больше или равно заданному значению
+     *
+     * @param string $field Имя поля
+     * @param mixed  $value Значение для сравнения
+     *
+     * @return $this
+     */
+    public function filterGtEqual(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
+        $value = $this->db->escape($value);
+
+        return $this->filter("$field >= '$value'");
+    }
+
+    /**
+     * Добавляет фильтр для выборки записей, значение указанного поля которых
+     * меньше или равно заданному значению
+     *
+     * @param string $field Имя поля
+     * @param mixed  $value Значение для сравнения
+     *
+     * @return $this
+     */
+    public function filterLtEqual(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
+        $value = $this->db->escape($value);
+
+        return $this->filter("$field <= '$value'");
+    }
+
+    /**
+     * Добавляет фильтр для поиска записей по частичному совпадению значения поля
+     *
+     * @param string $field Имя поля
+     * @param string $value Строка поиска. Поддерживает шаблоны LIKE (% и _)
+     *
+     * @return $this
+     */
+    public function filterLike(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
+        $value = $this->db->escape($value);
+
+        return $this->filter("$field LIKE '$value'");
+    }
+
+    /**
+     * Добавляет фильтр для исключения записей по частичному совпадению значения поля
+     *
+     * @param string $field Имя поля
+     * @param string $value Строка поиска. Поддерживает шаблоны LIKE (% и _)
+     *
+     * @return $this
+     */
+    public function filterNotLike(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
+        $value = $this->db->escape($value);
+
+        return $this->filter("$field NOT LIKE '$value'");
+    }
+
+    /**
+     * Добавляет фильтр для выборки записей, значение указанного поля которых
+     * находится в заданном диапазоне включительно
+     *
+     * @param string           $field Имя поля
+     * @param string|int|float $start Начальное значение диапазона
+     * @param string|int|float $end   Конечное значение диапазона
+     *
+     * @return $this
+     */
+    public function filterBetween(string $field, $start, $end) {
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
         $start = $this->db->escape($start);
-        $end = $this->db->escape($end);
-        $this->filter("$field BETWEEN '$start' AND '$end'");
-        return $this;
+        $end   = $this->db->escape($end);
+        return $this->filter("$field BETWEEN '$start' AND '$end'");
     }
 
-    public function filterDateYounger($field, $value, $interval='DAY'){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
-        $value = $this->db->escape($value);
-        $interval = $this->db->escape($interval);
-        $this->filter("$field >= DATE_SUB(NOW(), INTERVAL {$value} {$interval})");
-        return $this;
-    }
+    /**
+     * Добавляет фильтр по дате, ограничивая выборку записями не старше указанного интервала
+     *
+     * @param string $field    Имя поля даты
+     * @param int    $value    Значение временного интервала
+     * @param string $interval Единица измерения интервала (SECOND, MINUTE, HOUR, DAY, WEEK, MONTH, QUARTER, YEAR)
+     *
+     * @return $this
+     */
+    public function filterDateYounger(string $field, $value, $interval = 'DAY') {
 
-    public function filterTimestampYounger($field, $value, $interval='DAY'){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
         $value = (int)$value;
-        $interval = $this->db->escape($interval);
-        $this->filter("TIMESTAMPDIFF({$interval}, {$field}, NOW()) <= {$value}");
-        return $this;
+
+        $interval = $this->validateInterval($interval);
+
+        if ($interval === null) {
+            return $this->filter('1=0');
+        }
+
+        return $this->filter("$field >= DATE_SUB(NOW(), INTERVAL {$value} {$interval})");
     }
 
-    public function filterDateOlder($field, $value, $interval='DAY'){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
-        $value = $this->db->escape($value);
-        $interval = $this->db->escape($interval);
-        $this->filter("$field < DATE_SUB(NOW(), INTERVAL {$value} {$interval})");
-        return $this;
+    /**
+     * Добавляет фильтр по времени, ограничивая выборку записями, для которых разница
+     * между текущим временем и значением поля не превышает указанный интервал
+     *
+     * @param string $field    Имя поля даты или времени
+     * @param int    $value    Максимальное значение временного интервала
+     * @param string $interval Единица измерения интервала (SECOND, MINUTE, HOUR, DAY, WEEK, MONTH, QUARTER, YEAR)
+     *
+     * @return $this
+     */
+    public function filterTimestampYounger(string $field, $value, $interval = 'DAY') {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
+        $value = (int) $value;
+
+        $interval = $this->validateInterval($interval);
+
+        if ($interval === null) {
+            return $this->filter('1=0');
+        }
+
+        return $this->filter("TIMESTAMPDIFF({$interval}, {$field}, NOW()) <= {$value}");
     }
 
-    public function filterTimestampGt($field, $value){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
+    /**
+     * Добавляет фильтр по дате, ограничивая выборку записями старше указанного интервала
+     *
+     * @param string $field    Имя поля даты
+     * @param int    $value    Значение временного интервала
+     * @param string $interval Единица измерения интервала (SECOND, MINUTE, HOUR, DAY, WEEK, MONTH, QUARTER, YEAR)
+     *
+     * @return $this
+     */
+    public function filterDateOlder(string $field, $value, $interval = 'DAY') {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
+        $value = (int) $value;
+
+        $interval = $this->validateInterval($interval);
+
+        if ($interval === null) {
+            return $this->filter('1=0');
+        }
+
+        return $this->filter("$field < DATE_SUB(NOW(), INTERVAL {$value} {$interval})");
+    }
+
+    /**
+     * Проверяет и нормализует единицу измерения временного интервала
+     *
+     * @param string $interval Единица измерения интервала
+     *
+     * @return string|null Допустимая единица измерения или null, если значение недопустимо
+     */
+    private function validateInterval(string $interval) {
+
+        $allowed = [
+            'SECOND', 'MINUTE', 'HOUR', 'DAY',
+            'WEEK', 'MONTH', 'QUARTER', 'YEAR'
+        ];
+
+        $interval = strtoupper($interval);
+
+        return in_array($interval, $allowed, true) ? $interval : null;
+    }
+
+    /**
+     * Добавляет фильтр для выборки записей с Unix timestamp больше указанного значения
+     *
+     * @param string $field Имя поля даты или времени
+     * @param int    $value Unix timestamp в секундах
+     *
+     * @return $this
+     */
+    public function filterTimestampGt(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
         $field = "UNIX_TIMESTAMP({$field})";
-        $value = $this->db->escape($value);
-        $this->filter("{$field} > '{$value}'");
-        return $this;
+        $value = (int) $value;
+
+        return $this->filter("{$field} > {$value}");
     }
 
-    public function filterTimestampLt($field, $value){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
+    /**
+     * Добавляет фильтр для выборки записей с Unix timestamp меньше указанного значения
+     *
+     * @param string $field Имя поля даты или времени
+     * @param int    $value Unix timestamp в секундах
+     *
+     * @return $this
+     */
+    public function filterTimestampLt(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
+        }
+
         $field = "UNIX_TIMESTAMP({$field})";
-        $value = $this->db->escape($value);
-        $this->filter("{$field} < '{$value}'");
-        return $this;
+        $value = (int) $value;
+
+        return $this->filter("{$field} < {$value}");
     }
 
-    public function filterIn($field, $value) {
+    /**
+     * Добавляет фильтр для выборки записей, значение указанного поля которых
+     * содержится в переданном списке значений
+     *
+     * @param string           $field Имя поля
+     * @param array|string|int $value Одно значение или массив допустимых значений
+     *
+     * @return $this
+     */
+    public function filterIn(string $field, $value) {
 
         if (strpos($field, '.') === false) {
             $field = 'i.' . $field;
@@ -949,36 +1168,56 @@ class cmsModel {
         $values = [];
 
         foreach ($value as $v) {
-            if (!is_array($v)) {
-                $v = $this->db->escape(strval($v));
-                $values[] = "'{$v}'";
+
+            if (is_array($v) || is_object($v)) {
+                continue;
             }
+
+            $values[] = "'" . $this->db->escape($v) . "'";
         }
 
         if (!$values) {
             return $this->filter('1 = 0');
         }
 
-        $value = implode(',', $values);
-
-        return $this->filter("{$field} IN ({$value})");
+        return $this->filter("{$field} IN (" . implode(',', $values) . ")");
     }
 
-    public function filterNotIn($field, $value){
-        if (strpos($field, '.') === false){ $field = 'i.' . $field; }
-        if (is_array($value)){
-            if(!$value){ return $this; }
-            foreach($value as $k=>$v){
-                $v = $this->db->escape($v);
-                $value[$k] = "'{$v}'";
-            }
-            $value = implode(',', $value);
-        } else {
-            $value = $this->db->escape($value);
-            $value = "'{$value}'";
+    /**
+     * Добавляет фильтр для исключения записей, значение указанного поля которых
+     * содержится в переданном списке значений
+     *
+     * @param string           $field Имя поля
+     * @param array|string|int $value Одно значение или массив исключаемых значений
+     *
+     * @return $this
+     */
+    public function filterNotIn(string $field, $value) {
+
+        if (strpos($field, '.') === false) {
+            $field = 'i.' . $field;
         }
-        $this->filter("{$field} NOT IN ({$value})");
-        return $this;
+
+        if (!is_array($value)) {
+            $value = [$value];
+        }
+
+        $values = [];
+
+        foreach ($value as $v) {
+
+            if (is_array($v) || is_object($v)) {
+                continue;
+            }
+
+            $values[] = "'" . $this->db->escape($v) . "'";
+        }
+
+        if (!$values) {
+            return $this->filter('1 = 0');
+        }
+
+        return $this->filter("{$field} NOT IN (" . implode(',', $values) . ")");
     }
 
     /**
@@ -987,10 +1226,10 @@ class cmsModel {
      *
      * @param string|array $field Имя ячейки таблицы или массив ячеек
      * @param string $value Значение, к которому нужно найти релевантные записи
-     * @param string $lang Язык, используемый для стопслов
+     * @param ?string $lang Язык, используемый для стоп-слов
      * @return $this
      */
-    public function filterRelated($field, $value, $lang = false) {
+    public function filterRelated(string $field, $value, $lang = null) {
 
         if(!is_array($field)){
             $field = [$field];
@@ -1014,7 +1253,7 @@ class cmsModel {
 
         $words = preg_split('/[\s,]+/', $value);
 
-        $stopwords = string_get_stopwords($lang ? $lang : cmsConfig::get('language'));
+        $stopwords = string_get_stopwords($lang ?? cmsConfig::get('language'));
 
         foreach ($words as $word) {
 
