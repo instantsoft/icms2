@@ -26,6 +26,10 @@ class systemW1 extends billingPaymentSystem {
 
     public function processPayment(cmsRequest $request, modelBilling $model) {
 
+        if (empty($this->options['key'])) {
+            return $this->answer('RETRY', LANG_BILLING_ERR_SIG);
+        }
+
         $op_id = $request->get('WMI_PAYMENT_NO', 0);
         if (!$op_id) {
             return $this->answer('RETRY', LANG_BILLING_ERR_ORDER_ID);

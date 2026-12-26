@@ -19,6 +19,10 @@ class systemWmz extends billingPaymentSystem {
 
     public function processPayment(cmsRequest $request, modelBilling $model) {
 
+        if (empty($this->options['secret_key'])) {
+            return $this->log(LANG_BILLING_ERR_SIG);
+        }
+
         $op_id = $request->get('LMI_PAYMENT_NO', 0);
         if (!$op_id) {
             $this->log(LANG_BILLING_ERR_ORDER_ID);

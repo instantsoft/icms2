@@ -101,6 +101,10 @@ class systemRobokassa extends billingPaymentSystem {
 
     public function processPayment(cmsRequest $request, modelBilling $model) {
 
+        if (empty($this->options['merchant_login'])) {
+            return $this->log(LANG_BILLING_ERR_SIG);
+        }
+
         $op_id         = $request->get('InvId', 0);
         $out_summ      = $request->get('OutSum', '');
         $out_signature = $request->get('SignatureValue', '');

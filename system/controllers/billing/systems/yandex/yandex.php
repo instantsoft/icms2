@@ -22,6 +22,10 @@ class systemYandex extends billingPaymentSystem {
 
     public function processPayment(cmsRequest $request, modelBilling $model) {
 
+        if (empty($this->options['secret_key'])) {
+            return $this->log(LANG_BILLING_ERR_SIG);
+        }
+
         $op_id   = $request->get('label', '');
         $op_type = $request->get('notification_type', '');
         $op_sum  = $request->get('withdraw_amount', 0.0);

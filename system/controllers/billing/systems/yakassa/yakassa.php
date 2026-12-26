@@ -134,6 +134,10 @@ class systemYakassa extends billingPaymentSystem {
 
     public function processPayment(cmsRequest $request, modelBilling $model) {
 
+        if (empty($this->options['key'])) {
+            return $this->log(LANG_BILLING_ERR_SIG);
+        }
+
         $ip = new cmsIp($this->trusted_list);
 
         if (!$ip->isIPTrusted(cmsUser::getIp())) {

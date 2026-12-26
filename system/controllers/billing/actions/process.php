@@ -14,7 +14,7 @@ class actionBillingProcess extends cmsAction {
             return cmsCore::error404();
         }
 
-        $system = $this->getPaymentSystem($system_name, true);
+        $system = $this->getPaymentSystem($system_name);
         if (!$system) {
             return cmsCore::error404();
         }

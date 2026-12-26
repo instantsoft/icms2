@@ -21,6 +21,10 @@ class systemInterkassa extends billingPaymentSystem {
 
     public function processPayment(cmsRequest $request, modelBilling $model) {
 
+        if (empty($this->options['ik_secret_key'])) {
+            return LANG_BILLING_ERR_SIG;
+        }
+
         $op_id      = $request->get('ik_pm_no', 0);
         $out_co_id  = $request->get('ik_co_id', '');
         $out_am     = $request->get('ik_am', '');
