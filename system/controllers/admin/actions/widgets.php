@@ -98,7 +98,7 @@ class actionAdminWidgets extends cmsAction {
         if (!empty($matches[1])) {
             foreach ($matches[1] as $block) {
 
-                list($type, $value) = explode(':', $block);
+                [$type, $value] = explode(':', $block);
 
                 if ($type === 'position') {
                     $replace_html = '<ul class="position" rel="' . html($value, false) . '" id="pos-' . html($value, false) . '"></ul>';
@@ -108,14 +108,14 @@ class actionAdminWidgets extends cmsAction {
                     if (mb_strpos($value, 'LANG_') === 0) {
                         $value = constant($value);
                     }
-                    $replace_html = '<div class="block"><span>' . $value . '</span></div>';
+                    $replace_html = '<div class="block"><span>' . html($value, false) . '</span></div>';
                 }
 
                 if ($type === 'cell') {
                     if (mb_strpos($value, 'LANG_') === 0) {
                         $value = constant($value);
                     }
-                    $replace_html = '<div class="cell"><span>' . $value . '</span></div>';
+                    $replace_html = '<div class="cell"><span>' . html($value, false) . '</span></div>';
                 }
 
                 $scheme_html = str_replace("{{$block}}", $replace_html, $scheme_html);

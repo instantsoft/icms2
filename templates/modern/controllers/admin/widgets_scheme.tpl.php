@@ -55,7 +55,7 @@
                     <?php $this->renderChild('widgets_scheme', ['rows' => $col['rows']['before'], 'rows_titles_pos' => $rows_titles_pos]); ?>
                 <?php } ?>
                 <div class="layout-col-title d-flex justify-content-between" data-toggle="tooltip" data-placement="top" title="<?php html($col['name'].($col_width_list ? ': '.implode(', ', $col_width_list) : '')); ?>">
-                    <span><?php echo $col['title']; ?> (<?php echo $width_hint; ?>)</span>
+                    <span><?php html($col['title']); ?> (<?php echo $width_hint; ?>)</span>
                     <div class="layout-scheme-actions d-flex align-items-center">
                         <?php if(!$row['parent_id']){ ?>
                         <a class="add mr-2 text-white text-decoration-none add-scheme-col ajax-modal" href="<?php echo $this->href_to('widgets', ['row_add_ns', $col['id']]); ?>" title="<?php echo LANG_CP_WIDGETS_ADD_ROW_P; ?>">
