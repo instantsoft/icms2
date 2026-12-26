@@ -102,8 +102,12 @@ $this->insertCSS($this->getTplFilePath('js/vendors/highlight/styles/vs.min.css',
 </div>
 <?php ob_start(); ?>
 <script>
+    document.addEventListener('DOMContentLoaded', function(event) {
+        document.querySelectorAll('code.language-sql').forEach(function(el) {
+            hljs.highlightElement(el);
+        });
+    });
     icms.modal.setCallback('open', function (){
-        hljs.highlightAll();
         setTimeout(function (){
         <?php foreach($points_tab as $tab_name => $tab) { ?>
             new List('tab-<?php echo $tab_name; ?>', {valueNames: ['query_time', 'order', 'src-path', 'qdata']});
