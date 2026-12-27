@@ -1010,7 +1010,9 @@ class admin extends cmsFrontend {
             return false;
         }
 
-        $cache_file = cmsConfig::get('cache_path') . md5($name . serialize($params)) . '_addons.dat';
+        $lang = cmsCore::getLanguageName();
+
+        $cache_file = cmsConfig::get('cache_path') . md5($name . $lang . serialize($params)) . '_addons.dat';
 
         if ($cacheable && is_readable($cache_file)) {
 
@@ -1031,7 +1033,6 @@ class admin extends cmsFrontend {
 
         $curl = curl_init();
 
-        $lang = cmsCore::getLanguageName();
         if ($lang === 'ru') {
             $lang = '';
         } else {

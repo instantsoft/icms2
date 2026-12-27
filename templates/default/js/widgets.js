@@ -13,7 +13,7 @@ function widgetDelete(id, delete_url, LANG_CP_WIDGET_DELETE_CONFIRM){
 
     delete_url = delete_url + '/' + id;
 
-    $.post(delete_url, {}, function(){
+    $.post(delete_url, {csrf_token: icms.forms.getCsrfToken()}, function(){
         widget_dom.fadeOut(300, function(){
             widget_dom.remove();
             if ($('#body aside').text().trim() === ''){

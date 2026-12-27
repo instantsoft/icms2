@@ -37,7 +37,7 @@ function widgetDelete(link){
 
     if (!confirm(confirm_text)){return false;}
 
-    $.post(url + '/' + id, {}, function(){
+    $.post(url + '/' + id, {csrf_token: icms.forms.getCsrfToken()}, function(){
         window.location.reload();
     });
 

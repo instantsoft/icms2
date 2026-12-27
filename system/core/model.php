@@ -1229,7 +1229,7 @@ class cmsModel {
      * @param ?string $lang Язык, используемый для стоп-слов
      * @return $this
      */
-    public function filterRelated(string $field, $value, $lang = null) {
+    public function filterRelated($field, $value, $lang = null) {
 
         if(!is_array($field)){
             $field = [$field];
