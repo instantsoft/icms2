@@ -1,6 +1,6 @@
 <?php
 /**
- * 2.18.2 => 2.18.3
+ * 2.18.2 => 2.19.0
  */
 function install_package() {
 
@@ -97,7 +97,7 @@ function install_package() {
 
     //save_controller_options(['billing']);
 
-    //compile_scss_if_necessary();
+    compile_scss_if_necessary();
 
     return true;
 }

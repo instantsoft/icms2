@@ -1,5 +1,6 @@
+<?php $is_show_title = !empty($fields['title']['is_in_item']) && in_array('page', $fields['title']['options']['is_in_item_pos']); ?>
 <div class="icms-content-item">
-    <?php if (!empty($fields['title']['is_in_item']) && in_array('page', $fields['title']['options']['is_in_item_pos'])){ ?>
+    <?php if ($is_show_title) { ?>
         <h1>
             <?php html($item['title']); ?>
             <?php if ($item['is_private']) { ?>
@@ -22,7 +23,7 @@
         <?php $this->menu('item-menu', true, 'nav nav-tabs my-3'); ?>
     <?php } ?>
 
-    <div class="content_item <?php echo $ctype['name']; ?>_item clearfix text-break mt-3">
+    <div class="content_item <?php echo $ctype['name']; ?>_item clearfix text-break<?php if ($is_show_title) { ?> mt-3<?php } ?>">
         <?php if($fields_fieldsets) { ?>
             <div class="icms-content-fields">
             <?php foreach ($fields_fieldsets as $fieldset_id => $fieldset) { ?>
