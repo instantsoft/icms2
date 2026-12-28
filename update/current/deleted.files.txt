@@ -1,0 +1,9 @@
+system/controllers/admin/actions/controllers_events_reorder.php
+system/controllers/admin/actions/ctypes_reorder.php
+system/controllers/billing/systems/payeer/options.form.php
+system/controllers/billing/systems/payeer/payeer.php
+system/languages/en/controllers/billing/systems/payeer.php
+system/languages/en/controllers/bootstrap4/bootstrap4.php
+system/languages/ru/controllers/billing/systems/payeer.php
+system/languages/ru/controllers/bootstrap4/bootstrap4.php
+templates/admincoreui/css/style.css
