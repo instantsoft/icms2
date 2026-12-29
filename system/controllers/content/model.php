@@ -1842,6 +1842,7 @@ class modelContent extends cmsModel {
         $table_name = $this->getContentTypeTableName($ctype_name);
 
         $this->update($table_name, $id, [
+            'is_private'       => 0,
             'parent_id'        => null,
             'parent_type'      => null,
             'parent_title'     => null,

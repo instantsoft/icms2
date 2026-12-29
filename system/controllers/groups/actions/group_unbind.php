@@ -1,5 +1,8 @@
 <?php
-
+/**
+ * @property \messages $controller_messages
+ * @property \modelContent $model_content
+ */
 class actionGroupsGroupUnbind extends cmsAction {
 
     public $lock_explicit_call = true;
@@ -20,7 +23,7 @@ class actionGroupsGroupUnbind extends cmsAction {
         }
 
         $item = $this->model_content->getContentItem($ctype['name'], $item_id);
-        if (!$item) {
+        if (!$item || $item['parent_type'] !== 'group' || $item['parent_id'] != $group['id']) {
             return cmsCore::error404();
         }
 
