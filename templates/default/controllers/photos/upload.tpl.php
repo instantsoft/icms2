@@ -20,7 +20,7 @@
 <h1><?php echo $title; ?></h1>
 
 <form action="" method="post">
-
+    <?php echo html_csrf_token(); ?>
     <?php if(empty($is_edit)){ ?>
         <fieldset>
 

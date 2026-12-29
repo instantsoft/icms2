@@ -106,12 +106,16 @@ class actionPhotosUpload extends cmsAction {
         ]);
         $editor_params['options']['id'] = false;
 
+        // Ранее загруженные, не сохранённые
+        $photos = $this->model->getOrphanPhotos($this->cms_user->id);
+
         if ($this->request->has('submit')) {
 
-            if (!$this->request->has('photos')) {
+            if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
                 return $this->redirectBack();
             }
-            if (!$this->request->has('content')) {
+
+            if (!$photos || !$this->request->has('content')) {
                 return $this->redirectBack();
             }
 
@@ -128,22 +132,13 @@ class actionPhotosUpload extends cmsAction {
                 return $this->redirectBack();
             }
 
-            // по ключам названий определяем id фотографий
-            $_photo_ids = array_keys($photo_titles);
-            // ключи могут быть только числовые
-            $photo_ids  = array_filter($_photo_ids, function ($v) {
-                return is_numeric($v);
-            });
-
-            if (!$photo_ids) {
-                return $this->redirectBack();
-            }
-
             // формируем массив для каждой фотографии
             $photo_list = [];
             $last_order = $this->model->filterEqual('album_id', $this->album['id'])->getNextOrdering('photos');
 
-            foreach ($photo_ids as $photo_id) {
+            foreach ($photos as $photo) {
+
+                $photo_id = $photo['id'];
 
                 // эти данные должны существовать, пусть даже и пустые
                 // если их нет, значит запрос подделанный
@@ -151,6 +146,19 @@ class actionPhotosUpload extends cmsAction {
                         !isset($photo_contents[$photo_id]) || is_array($photo_contents[$photo_id])) {
                     $this->model->filterEqual('user_id', $this->cms_user->id)->deletePhoto($photo_id);
                     continue;
+                }
+
+                // Тип фото
+                $photo_type = isset($photo_types[$photo_id]) ? (int) $photo_types[$photo_id] : null;
+                if ($photo_type) {
+                    // Передан id тип, но типы не заданы в админке
+                    if (empty($this->options['types'])) {
+                        continue;
+                    }
+                    // Передан неизвестный тип
+                    if (empty($this->options['types'][$photo_type])) {
+                        continue;
+                    }
                 }
 
                 $_photo = [
@@ -168,14 +176,18 @@ class actionPhotosUpload extends cmsAction {
                         'typograph_id' => $this->options['typograph_id'],
                         'is_auto_br'   => !$editor_params['editor'] ? true : null
                     ]) : null),
-                    'is_private'     => (isset($photo_is_privates[$photo_id]) ? (int) $photo_is_privates[$photo_id] : 0),
-                    'type'           => (isset($photo_types[$photo_id]) ? (int) $photo_types[$photo_id] : null),
+                    'is_private'     => (int) ($photo_is_privates[$photo_id] ?? 0),
+                    'type'           => $photo_type,
                     'ordering'       => $last_order
                 ];
 
                 $photo_list[$photo_id] = $_photo;
 
                 $last_order++;
+            }
+
+            if (!$photo_list) {
+                return $this->redirectBack();
             }
 
             $photos = $this->model->assignPhotoList($photo_list);
@@ -186,8 +198,6 @@ class actionPhotosUpload extends cmsAction {
 
             return $this->redirect(href_to('albums', $this->album['slug'] . '.html'));
         }
-
-        $photos = $this->model->getOrphanPhotos($this->cms_user->id);
 
         $_albums_select = [];
         $num = 0;

@@ -2,11 +2,7 @@
 
 class actionPhotosEdit extends cmsAction {
 
-    public function run($photo_id = 0) {
-
-        if (!$photo_id) {
-            return cmsCore::error404();
-        }
+    public function run($photo_id) {
 
         $photo = $this->model->getPhoto($photo_id);
         if (!$photo) {
@@ -36,9 +32,10 @@ class actionPhotosEdit extends cmsAction {
 
         if ($this->request->has('submit')) {
 
-            if (!$this->request->has('photos')) {
+            if (!cmsForm::validateCSRFToken($this->request->get('csrf_token', ''))) {
                 return $this->redirectBack();
             }
+
             if (!$this->request->has('content')) {
                 return $this->redirectBack();
             }
@@ -56,16 +53,7 @@ class actionPhotosEdit extends cmsAction {
                 return $this->redirectBack();
             }
 
-            // по ключам названий определяем id фотографий
-            $_photo_ids = array_keys($photo_titles);
-            // ключи могут быть только числовые
-            $photo_ids  = array_filter($_photo_ids, function ($v) {
-                return is_numeric($v);
-            });
-
-            if (!$photo_ids) {
-                return $this->redirectBack();
-            }
+            $photo_ids = [$photo['id']];
 
             // формируем массив для каждой фотографии
             $photo_list = [];
@@ -77,6 +65,19 @@ class actionPhotosEdit extends cmsAction {
                 if (!isset($photo_titles[$photo_id]) || is_array($photo_titles[$photo_id]) ||
                         !isset($photo_contents[$photo_id]) || is_array($photo_contents[$photo_id])) {
                     continue;
+                }
+
+                // Тип фото
+                $photo_type = isset($photo_types[$photo_id]) ? (int) $photo_types[$photo_id] : null;
+                if ($photo_type) {
+                    // Передан id тип, но типы не заданы в админке
+                    if (empty($this->options['types'])) {
+                        continue;
+                    }
+                    // Передан неизвестный тип
+                    if (empty($this->options['types'][$photo_type])) {
+                        continue;
+                    }
                 }
 
                 $_photo = [
@@ -92,11 +93,15 @@ class actionPhotosEdit extends cmsAction {
                         'typograph_id' => $this->options['typograph_id'],
                         'is_auto_br'   => !$editor_params['editor'] ? true : null
                     ]) : null),
-                    'is_private'     => (isset($photo_is_privates[$photo_id]) ? (int) $photo_is_privates[$photo_id] : 0),
-                    'type'           => (isset($photo_types[$photo_id]) ? (int) $photo_types[$photo_id] : null)
+                    'is_private'     => (int) ($photo_is_privates[$photo_id] ?? 0),
+                    'type'           => $photo_type
                 ];
 
                 $photo_list[$photo_id] = $_photo;
+            }
+
+            if (!$photo_list) {
+                return $this->redirectBack();
             }
 
             $this->model->updatePhotoList($photo_list);

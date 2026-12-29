@@ -13,7 +13,7 @@ class onGroupsContentViewHidden extends cmsAction {
             return $data;
         }
 
-        if ($item['parent_type'] !== 'group') {
+        if (empty($item['parent_type']) || $item['parent_type'] !== 'group') {
             return $data;
         }
 

@@ -21,6 +21,7 @@
 <h1><?php echo $title; ?></h1>
 
 <form action="" method="post" class="mt-3 mt-md-4 card">
+    <?php echo html_csrf_token(); ?>
     <div class="card-body">
         <?php if(empty($is_edit)) { ?>
             <fieldset>
