@@ -138,6 +138,16 @@ icms.modal = (function ($) {
 
     this.openAjax = function(url, data, open_callback, title, style){
 
+        try {
+            let parsed_url = new URL(url, window.location.href);
+            if (parsed_url.origin !== window.location.origin) {
+                return false;
+            }
+            url = parsed_url.href;
+        } catch (e) {
+            return false;
+        }
+
         open_callback = open_callback || false;
         style = style || false;
         title = title || false;

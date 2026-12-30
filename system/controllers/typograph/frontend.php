@@ -472,8 +472,31 @@ class typograph extends cmsFrontend {
 
         $tag_string .= '>';
 
-        if (!empty($params['width'])) {
-            $tag_string = '<a href="' . $params['src'] . '" class="icms-image__modal ajax-modal d-inline-block" style="max-width:' . $params['width'] . 'px">' . $tag_string . '</a>';
+        if (!empty($params['width']) && !empty($params['src'])) {
+
+            $src = $params['src'];
+            $is_allowed_url = false;
+
+            if (strpos($src, '\\') === false) {
+
+                if (preg_match('#^/[^/[:cntrl:]]#', $src)) {
+
+                    $is_allowed_url = true;
+
+                } elseif (preg_match('#^https?://#i', $src)) {
+
+                    $src_host = parse_url($src, PHP_URL_HOST);
+                    $site_host = parse_url($this->cms_config->host, PHP_URL_HOST);
+
+                    if ($src_host && $site_host && strcasecmp($src_host, $site_host) === 0) {
+                        $is_allowed_url = true;
+                    }
+                }
+            }
+
+            if ($is_allowed_url) {
+                $tag_string = '<a href="' . $src . '" class="icms-image__modal ajax-modal d-inline-block" style="max-width:' . $params['width'] . 'px">' . $tag_string . '</a>';
+            }
         }
 
         return $tag_string;
